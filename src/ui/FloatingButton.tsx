@@ -1,32 +1,31 @@
 import { useEffect, useState } from 'preact/hooks'
 import { getChatIdFromUrl } from '../page'
 import { usePdfSettings } from './PdfSettingsSection'
-import { OPEN_SELECTOR_EVENT, QUICK_PDF_EVENT } from './SelectorPanel'
+import { OPEN_SELECTOR_EVENT } from './SelectorPanel'
 
-/** Floating glass pill: Export opens the message selector, PDF saves the whole chat. */
+/**
+ * Fallback for layouts where the header slot next to Share is missing
+ * (some A/B variants, very old layouts). Hidden whenever the header button
+ * is on the page.
+ */
 export function FloatingButton() {
     const [settings] = usePdfSettings()
-    const [path, setPath] = useState(location.pathname)
+    const [, tick] = useState(0)
 
     useEffect(() => {
-        // ChatGPT is a SPA; poll the path so the button follows navigation.
-        const id = setInterval(() => setPath(location.pathname), 1000)
+        const id = setInterval(() => tick(n => n + 1), 1000)
         return () => clearInterval(id)
     }, [])
 
     if (!settings.showFloatingButton) return null
-    if (!getChatIdFromUrl() && !path.startsWith('/share')) return null
+    if (!getChatIdFromUrl() && !location.pathname.startsWith('/share')) return null
+    const headerButton = document.querySelector('.ce-header-btn')
+    if (headerButton && (headerButton as HTMLElement).offsetParent !== null) return null
 
     return (
-        <div className="ce-fab">
-            <button className="ce-fab-main" title="Select messages and export" onClick={() => window.dispatchEvent(new Event(OPEN_SELECTOR_EVENT))}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
-                Export
-            </button>
-            <button className="ce-fab-pdf" title="Save whole chat as PDF" onClick={() => window.dispatchEvent(new Event(QUICK_PDF_EVENT))}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /></svg>
-                PDF
-            </button>
-        </div>
+        <button className="ce-root ce-fab" title="Export chat" onClick={() => window.dispatchEvent(new Event(OPEN_SELECTOR_EVENT))}>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9.5M6.25 9 10 12.75 13.75 9M4 15.5h12" /></svg>
+            Export
+        </button>
     )
 }

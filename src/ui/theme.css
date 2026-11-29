@@ -24,6 +24,14 @@ html {
     --ce-input-surface: #fafafa;
     --ce-track: rgb(229 231 235);
     --ce-list-header-surface: #f9fafb;
+
+    /* ChatSaver: header button, popover menu and side panel. */
+    --ce-panel-surface: var(--bg-primary, var(--main-surface-primary, #ffffff));
+    --ce-pop-surface: var(--bg-elevated-secondary, #ffffff);
+    --ce-pop-shadow: 0 8px 28px rgb(0 0 0 / 12%), 0 0 0 1px rgb(0 0 0 / 6%);
+    --ce-primary-bg: var(--text-primary, #0d0d0d);
+    --ce-primary-fg: var(--bg-primary, #ffffff);
+    --ce-chip-on: var(--color-token-list-hover-background, #0000000f);
 }
 
 :is(.dark, [data-theme="dark"]) {
@@ -43,6 +51,13 @@ html {
     --ce-input-surface: #2f2f2f;
     --ce-track: rgb(255 255 255 / 10%);
     --ce-list-header-surface: #1f2937;
+
+    --ce-panel-surface: var(--bg-primary, var(--main-surface-primary, #212121));
+    --ce-pop-surface: var(--bg-elevated-secondary, #353535);
+    --ce-pop-shadow: 0 8px 28px rgb(0 0 0 / 45%), 0 0 0 1px rgb(255 255 255 / 8%);
+    --ce-primary-bg: var(--text-primary, #ffffff);
+    --ce-primary-fg: var(--bg-primary, #0d0d0d);
+    --ce-chip-on: var(--color-token-list-hover-background, #ffffff1a);
 }
 
 /*

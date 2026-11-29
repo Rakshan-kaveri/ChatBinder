@@ -11,9 +11,11 @@ import { checkIfConversationStarted, getChatIdFromUrl } from '../page'
 import { withSelection } from '../utils/selection'
 import { ScriptStorage } from '../utils/storage'
 import type { ConversationNodeMessage } from '../api'
+import { showToast } from './HeaderExport'
 import { IconCross, IconSetting } from './Icons'
 import { SettingProvider, useSettingContext } from './SettingContext'
 import { SettingDialog } from './SettingDialog'
+import { Toggle } from './Toggle'
 import './SelectorPanel.css'
 
 type Format = 'pdf' | 'markdown' | 'html' | 'text' | 'json'
@@ -23,9 +25,9 @@ const KEY_AUTO_SCAN = 'exporter:selector_auto_scan'
 
 const FORMATS: Array<{ value: Format, label: string, hint: string }> = [
     { value: 'pdf', label: 'PDF', hint: 'Print-ready PDF with images' },
-    { value: 'markdown', label: 'MD', hint: 'Markdown file' },
+    { value: 'markdown', label: 'Markdown', hint: 'Markdown file' },
     { value: 'html', label: 'HTML', hint: 'Web page' },
-    { value: 'text', label: 'TXT', hint: 'Copy as plain text' },
+    { value: 'text', label: 'Text', hint: 'Copy as plain text' },
     { value: 'json', label: 'JSON', hint: 'Raw data' },
 ]
 
@@ -72,8 +74,10 @@ function messageText(message: ConversationNodeMessage): string {
     return text
         .replace(/```[\w-]*\n?/g, ' ')
         .replace(/\\[()[\]]|\$\$?/g, '')
+        .replace(/\\([!#()*+.[\]_`{}|~>-])/g, '$1')
         .replace(/^#{1,6}\s+/gm, '')
-        .replace(/[*_`>|]+/g, '')
+        .replace(/\*\*|__|`+|^>\s?/gm, '')
+        .replace(/\s*\|\s*/g, ' ')
         .replace(/\s+/g, ' ')
         .trim()
 }
@@ -125,15 +129,9 @@ function PanelInner() {
     const [format, setFormat] = useState<Format>(() => ScriptStorage.get<Format>(KEY_LAST_FORMAT) ?? 'pdf')
     const [dock, setDock] = useState<'left' | 'right'>(() => ScriptStorage.get<'left' | 'right'>(KEY_DOCK) ?? 'right')
     const [busy, setBusy] = useState('')
-    const [toast, setToast] = useState('')
     const [settingOpen, setSettingOpen] = useState(false)
     const lastClicked = useRef<number | null>(null)
     const known = useRef<{ chatId: string, keys: Set<string> }>({ chatId: '', keys: new Set() })
-
-    const showToast = (text: string) => {
-        setToast(text)
-        setTimeout(() => setToast(''), 2600)
-    }
 
     /**
      * Scan the chat. On a rescan of the same chat, keep the user's ticks and
@@ -310,22 +308,9 @@ function PanelInner() {
     if (!open) return null
 
     return (
-        <aside className={`ce-selector ce-selector-${dock}`} role="dialog" aria-label="Select Messages">
+        <aside className={`ce-root ce-selector ce-selector-${dock}`} role="dialog" aria-label="Select Messages">
             <header className="ce-selector-head">
-                <div className="ce-selector-title">
-                    <h2>Select Messages</h2>
-                    <button
-                        className={`ce-scan-pill${autoScan ? ' ce-scan-on' : ''}`}
-                        title={autoScan ? 'Auto-scan is on: new replies and chat switches are picked up automatically' : 'Auto-scan is off'}
-                        onClick={() => {
-                            setAutoScan(!autoScan)
-                            ScriptStorage.set(KEY_AUTO_SCAN, !autoScan)
-                        }}
-                    >
-                        <span className="ce-scan-dot" />
-                        {phase === 'scanning' ? 'Scanning…' : autoScan ? 'Auto-scan' : 'Auto-scan off'}
-                    </button>
-                </div>
+                <h2 className="ce-selector-title">Select messages</h2>
                 <button
                     className="ce-selector-icon"
                     title={dock === 'right' ? 'Dock to left' : 'Dock to right'}
@@ -355,10 +340,23 @@ function PanelInner() {
                     />
                     <span><b>{selected.size}</b>{` of ${turns.length} selected`}</span>
                 </label>
-                {imageCount > 0 && <span className="ce-chip" title="Images included in the export">{`🖼 ${imageCount}`}</span>}
-                <button className="ce-chip ce-chip-btn" onClick={() => setNewestFirst(!newestFirst)} title="Change order">
-                    {newestFirst ? 'Newest ↓' : 'Oldest ↑'}
+                <button className="ce-text-btn" onClick={() => setNewestFirst(!newestFirst)} title="Change order">
+                    {newestFirst ? 'Newest first' : 'Oldest first'}
                 </button>
+            </div>
+            <div className="ce-selector-sub">
+                <span className="ce-sub-item" title="New replies and chat switches are picked up automatically">
+                    <Toggle
+                        label=""
+                        checked={autoScan}
+                        onCheckedUpdate={(v) => {
+                            setAutoScan(v)
+                            ScriptStorage.set(KEY_AUTO_SCAN, v)
+                        }}
+                    />
+                    {phase === 'scanning' ? 'Scanning…' : 'Auto-scan'}
+                </span>
+                {imageCount > 0 && <span className="ce-sub-item ce-sub-muted">{`${imageCount} image${imageCount > 1 ? 's' : ''} included`}</span>}
             </div>
 
             <div className="ce-selector-list">
@@ -433,11 +431,9 @@ function PanelInner() {
                     ))}
                 </div>
                 <button className={`ce-selector-export${busy ? ' ce-busy' : ''}`} disabled={!!busy || selected.size === 0} onClick={doExport}>
-                    {busy || (selected.size === 0 ? 'Select messages' : `Export ${selected.size} as ${FORMATS.find(f => f.value === format)?.label}`)}
+                    {busy || (selected.size === 0 ? 'Select messages to export' : `Export ${selected.size} ${selected.size === 1 ? 'message' : 'messages'}`)}
                 </button>
-                <p className="ce-selector-tip">Shift+Click selects a range · click a message to preview</p>
             </footer>
-            {toast && <div className="ce-selector-toast">{toast}</div>}
 
             <SettingDialog open={settingOpen} onOpenChange={setSettingOpen} />
         </aside>

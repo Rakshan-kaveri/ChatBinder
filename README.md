@@ -3,15 +3,16 @@
 A Chrome extension that saves your ChatGPT conversations as **PDF**, Markdown, HTML, Text or JSON.
 
 - **Unlimited.** No daily quota, no trial counter, no account.
-- **Pick the messages you want** in a see-through glass side panel (light and dark), then export only those.
+- **Feels like part of ChatGPT:** an **Export** button sits next to **Share** in the top bar, with a ChatGPT-style menu and side panel in light and dark.
+- **Pick the messages you want** in the side panel, then export only those.
 - **Auto-scan:** the panel picks up new replies once they finish and reloads when you switch chats, so you never have to press refresh.
 - **Images included:** uploaded photos, AI-generated images and code-interpreter charts go into the PDF. The panel shows thumbnails, with an **AI** badge on generated ones.
 - **Good-looking PDFs:** math (KaTeX), syntax-highlighted code, tables, and Hindi/CJK/emoji text.
 - **No ads or paywall.** Everything runs in your browser and nothing is sent to any server.
 
-| Glass panel (light) | Glass panel (dark) | PDF with images |
-|---|---|---|
-| ![Selector panel](docs/selector.png) | ![Selector panel, dark](docs/selector-dark.png) | ![Sample PDF](docs/sample-pdf.png) |
+| Export menu (next to Share) | Select messages (dark) | Select messages (light) | PDF with images |
+|---|---|---|---|
+| ![Export menu](docs/menu.png) | ![Selector panel, dark](docs/selector-dark.png) | ![Selector panel](docs/selector.png) | ![Sample PDF](docs/sample-pdf.png) |
 
 ## Install (Load unpacked)
 
@@ -24,13 +25,13 @@ The built files in `extension/dist` are committed, so you don't need to build an
 
 ## How to use
 
-- **Export** (floating glass button, bottom right): opens the **Select Messages** panel. Tick the turns you want, pick a format (PDF · MD · HTML · TXT · JSON) and press **Export**.
-  - The green **Auto-scan** pill shows the panel is following the chat. Click it to turn auto-scan off.
-  - Shift+Click selects a range.
-  - Click a message to expand its preview.
-  - ⇆ docks the panel on the other side.
-- **PDF** (next to EXPORT): saves the whole chat as a PDF in one click.
-- **Sidebar → Export**: the full menu (PDF, Markdown, HTML, JSON, Screenshot, Copy Text, Export All, Settings).
+- **Export** (top bar, next to Share) opens a menu with:
+  - **Select messages…**: opens the side panel. Tick the turns you want, pick PDF / Markdown / HTML / Text / JSON, and press **Export**. Shift+Click selects a range, and clicking a message expands its preview.
+  - **Auto-scan** (switch in the panel): new replies are added after they finish, and the panel follows you when you switch chats.
+  - **Download PDF**, **Markdown**, **HTML**, **JSON** and **Copy as text** export the whole chat in one click.
+  - **Export settings**.
+- If a ChatGPT layout has no room in the top bar, a small **Export** button appears at the top right instead.
+- **Sidebar → Export**: the original full menu (Screenshot, Export All, and more).
 - **Toolbar icon**: the same actions from the extension popup.
 
 PDFs open in a print tab. Set the destination to **Save as PDF** once; Chrome remembers it after that. The file is named after the chat, using your file-name format.
@@ -44,7 +45,7 @@ Open them from ⚙ in the panel, or from **Export → Setting**:
 - dark mode, page break per prompt, table of contents
 - title, date, model name, link and per-message timestamps (each can be turned off)
 - role labels with your own names ("You" / "ChatGPT"), remove icons, remove page numbers
-- show or hide the floating button, auto-close the print tab
+- show or hide the fallback Export button, auto-close the print tab
 
 Thinking-process export, sources, file-name format and the other options are in the same dialog.
 

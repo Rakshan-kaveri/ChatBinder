@@ -5,6 +5,7 @@ import { getChatIdFromUrl, isSharePage } from './page'
 import { watchTemporaryChatId } from './temporaryChat'
 import { Menu } from './ui/Menu'
 import { FloatingButton } from './ui/FloatingButton'
+import { HeaderExport } from './ui/HeaderExport'
 import { OPEN_SELECTOR_EVENT, QUICK_PDF_EVENT, SelectorPanel } from './ui/SelectorPanel'
 import { onloadSafe } from './utils/utils'
 
@@ -27,6 +28,13 @@ const MESSAGE_UNIT_SELECTOR = '[data-chatgpt-conversation-selection-target] [dat
 // Since 2026-11-04 some variants also put menus such as Pinned at the top, so
 // use the last one.
 const RAIL_MENU_BUTTON_SELECTOR = '[data-app-navigation-rail] button[aria-haspopup="menu"]'
+
+// ChatSaver header button, next to Share. Added 2026-11-29.
+const SHARE_BUTTON_SELECTOR = '[data-testid="share-chat-button"]'
+// Added 2026-11-29. Right-hand actions of the conversation header.
+const HEADER_ACTIONS_SELECTOR = '#conversation-header-actions'
+// Added 2026-11-29. Fallback: the last group inside the page header.
+const PAGE_HEADER_SELECTOR = '#page-header'
 
 interface NavMenuMount {
     target: Element
@@ -94,12 +102,75 @@ function main() {
     })
 }
 
-/** Message selector panel, floating EXPORT button, and popup commands. */
+/**
+ * Where the header Export button goes in one header: right before Share,
+ * else at the start of the header's action group. Returns the container to
+ * insert into and the node to insert before.
+ */
+function getHeaderMounts(): Array<{ parent: Element, before: Element | null }> {
+    const mounts: Array<{ parent: Element, before: Element | null }> = []
+    const seen = new Set<Element>()
+    const add = (parent: Element | null | undefined, before: Element | null) => {
+        if (!parent || seen.has(parent) || parent.closest('[inert]')) return
+        seen.add(parent)
+        mounts.push({ parent, before })
+    }
+
+    document.querySelectorAll(SHARE_BUTTON_SELECTOR).forEach((share) => {
+        // Climb out of wrappers so the button sits beside Share, not inside it.
+        let node: Element = share
+        while (node.parentElement && node.parentElement.children.length === 1 && !node.parentElement.matches(HEADER_ACTIONS_SELECTOR)) {
+            node = node.parentElement
+        }
+        add(node.parentElement, node)
+    })
+    if (mounts.length === 0) {
+        document.querySelectorAll(HEADER_ACTIONS_SELECTOR).forEach(actions => add(actions, actions.firstElementChild))
+    }
+    if (mounts.length === 0) {
+        document.querySelectorAll(PAGE_HEADER_SELECTOR).forEach((header) => {
+            const group = header.lastElementChild
+            if (group && group.children.length > 0) add(group, group.firstElementChild)
+        })
+    }
+    return mounts
+}
+
+const headerSlots = new Set<HTMLElement>()
+
+function syncHeaderButtons() {
+    const onChat = !!getChatIdFromUrl()
+    headerSlots.forEach((slot) => {
+        if (!slot.isConnected || !onChat) {
+            render(null, slot)
+            slot.remove()
+            headerSlots.delete(slot)
+        }
+    })
+    if (!onChat) return
+
+    for (const { parent, before } of getHeaderMounts()) {
+        if (parent.querySelector(':scope > .ce-header-slot')) continue
+        const slot = document.createElement('span')
+        slot.className = 'ce-root ce-header-slot'
+        parent.insertBefore(slot, before)
+        render(<HeaderExport />, slot)
+        headerSlots.add(slot)
+    }
+}
+
+/** Message selector panel, header Export button, fallback button, and popup commands. */
 function mountExtras() {
     const root = document.createElement('div')
     root.id = 'ce-extras-root'
     document.body.append(root)
+    root.className = 'ce-root'
     render(<><SelectorPanel /><FloatingButton /></>, root)
+    syncHeaderButtons()
+    for (const selector of [SHARE_BUTTON_SELECTOR, HEADER_ACTIONS_SELECTOR, PAGE_HEADER_SELECTOR]) {
+        sentinel.on(selector, syncHeaderButtons)
+    }
+    setInterval(syncHeaderButtons, 1000)
     // ChatGPT can re-render <body>; keep our root attached.
     setInterval(() => {
         if (!root.isConnected) document.body.append(root)

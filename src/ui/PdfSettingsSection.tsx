@@ -83,7 +83,7 @@ export function PdfSettingsSection() {
                     {toggle('removeIcons', 'Remove icons')}
                     {toggle('removePageNumber', 'Remove page numbers')}
                     {toggle('autoClosePrintTab', 'Close print tab after saving')}
-                    {toggle('showFloatingButton', 'Show floating EXPORT button')}
+                    {toggle('showFloatingButton', 'Show Export button when the header has no room', 'A small button at the top right, used only on layouts without the header slot')}
                     <div className="ce-pdf-row">
                         <button className="ce-button" onClick={() => setPdfSettings(defaultPdfSettings)}>Reset PDF settings</button>
                     </div>
