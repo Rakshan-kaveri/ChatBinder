@@ -4,7 +4,7 @@ A Chrome extension that saves your ChatGPT conversations as **PDF**, Markdown, H
 
 - **Unlimited.** No daily quota, no trial counter, no account.
 - **Feels like part of ChatGPT:** an **Export** button sits next to **Share** in the top bar, with a ChatGPT-style menu and side panel in light and dark.
-- **Pick the messages you want** in the side panel, then export only those.
+- **Pick exactly what goes in:** choose messages in the side panel, and for each one switch **Prompt**, **Reply** and **Images** on or off. **Include** switches do the same for every message at once.
 - **Auto-scan:** the panel picks up new replies once they finish and reloads when you switch chats, so you never have to press refresh.
 - **Images included:** uploaded photos, AI-generated images and code-interpreter charts go into the PDF. The panel shows thumbnails, with an **AI** badge on generated ones.
 - **Good-looking PDFs:** math (KaTeX), syntax-highlighted code, tables, and Hindi/CJK/emoji text.
@@ -27,6 +27,8 @@ The built files in `extension/dist` are committed, so you don't need to build an
 
 - **Export** (top bar, next to Share) opens a menu with:
   - **Select messages…**: opens the side panel. Tick the turns you want, pick PDF / Markdown / HTML / Text / JSON, and press **Export**. Shift+Click selects a range, and clicking a message expands its preview.
+  - **Prompt / Reply / Images** (under each message): leave out your question, ChatGPT's answer or the pictures for that message only. For example, turn off Prompt to keep just the answer, or turn off Images to keep only the text.
+  - **Include: Prompts · Replies · Images** (top of the panel): set a part for every message at once. One-click exports from the menu follow these too, so with Prompts off, **Download PDF** gives you only ChatGPT's answers.
   - **Auto-scan** (switch in the panel): new replies are added after they finish, and the panel follows you when you switch chats.
   - **Download PDF**, **Markdown**, **HTML**, **JSON** and **Copy as text** export the whole chat in one click.
   - **Export settings**.

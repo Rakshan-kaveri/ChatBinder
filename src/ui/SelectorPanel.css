@@ -166,3 +166,32 @@
 body[data-ce-panel-open] .ce-fab { display: none; }
 
 @media (prefers-reduced-motion: reduce) { .ce-selector, .ce-pop { animation: none; } }
+
+/* ── Include switches (panel-wide) ───────────────────────────── */
+.ce-include {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px;
+    padding: 8px 16px 6px; color: var(--ce-text-secondary); font-size: 13px; flex: none;
+}
+.ce-include-label { color: var(--ce-text-tertiary); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; margin-right: -4px; }
+.ce-include-item { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
+.ce-include .ce-toggle { display: inline-flex; transform: scale(0.85); transform-origin: left center; margin-right: -3px; }
+
+/* ── Per-message part switches ───────────────────────────────── */
+.ce-parts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; cursor: default; }
+.ce-part {
+    display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px 0 7px;
+    border-radius: 999px; border: 1px solid var(--ce-border) !important;
+    color: var(--ce-text-tertiary); font-size: 12px; font-weight: 500;
+    transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+}
+.ce-part:hover { background: var(--ce-hover); color: var(--ce-text-primary); }
+.ce-part-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid currentColor; position: relative; flex: none; }
+.ce-part-on { color: var(--ce-text-primary); background: var(--ce-chip-on); border-color: transparent !important; }
+.ce-part-on .ce-part-dot { border-color: var(--ce-primary-bg); background: var(--ce-primary-bg); }
+.ce-part-on .ce-part-dot::after {
+    content: ""; position: absolute; inset: 0; background: var(--ce-primary-fg);
+    -webkit-mask: center / 9px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+    mask: center / 9px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+.ce-part-off { text-decoration: line-through; text-decoration-color: var(--ce-text-tertiary); opacity: 0.45; }
+.ce-thumbs.ce-part-off { text-decoration: none; filter: grayscale(1); }

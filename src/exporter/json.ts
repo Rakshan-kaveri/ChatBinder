@@ -1,5 +1,6 @@
 import JSZip from 'jszip'
 import { fetchConversation, getCurrentChatId, processConversation } from '../api'
+import { applyExportSelectionToRaw } from '../utils/selection'
 import i18n from '../i18n'
 import { checkIfConversationStarted } from '../page'
 import { checkIfTemporaryChatIsExportable } from '../temporaryChat'
@@ -24,7 +25,7 @@ export async function exportToJson(fileNameFormat: string) {
     }
 
     const chatId = await getCurrentChatId()
-    const rawConversation = await fetchConversation(chatId)
+    const rawConversation = applyExportSelectionToRaw(await fetchConversation(chatId))
 
     const fileName = getFileNameWithFormat(fileNameFormat, 'json', {
         title: rawConversation.title || 'ChatGPT Conversation',

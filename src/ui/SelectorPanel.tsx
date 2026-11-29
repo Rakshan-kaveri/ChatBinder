@@ -8,10 +8,11 @@ import { exportToPdf } from '../exporter/pdf'
 import { exportToText } from '../exporter/text'
 import i18n from '../i18n'
 import { checkIfConversationStarted, getChatIdFromUrl } from '../page'
-import { withSelection } from '../utils/selection'
+import { defaultInclude, filterFromMap, KEY_INCLUDE_PARTS, withSelection } from '../utils/selection'
+import type { IncludeParts, MessageFilter } from '../utils/selection'
 import { ScriptStorage } from '../utils/storage'
 import type { ConversationNodeMessage } from '../api'
-import { showToast } from './HeaderExport'
+import { showToast, withIncludeDefaults } from './HeaderExport'
 import { IconCross, IconSetting } from './Icons'
 import { SettingProvider, useSettingContext } from './SettingContext'
 import { SettingDialog } from './SettingDialog'
@@ -38,10 +39,23 @@ interface TurnImage {
 
 interface Turn {
     key: string
-    ids: string[]
+    promptIds: string[]
+    replyIds: string[]
     prompt: string
     reply: string
     images: TurnImage[]
+}
+
+type Parts = IncludeParts
+
+function hasParts(turn: Turn) {
+    return { prompt: turn.promptIds.length > 0 && !!turn.prompt, reply: turn.replyIds.length > 0 && !!turn.reply, images: turn.images.length > 0 }
+}
+
+function isTurnOn(turn: Turn, p: Parts | undefined) {
+    if (!p) return false
+    const has = hasParts(turn)
+    return (p.prompt && has.prompt) || (p.reply && has.reply) || (p.images && has.images)
 }
 
 export const OPEN_SELECTOR_EVENT = 'ce-open-selector'
@@ -93,10 +107,11 @@ async function scanConversation(): Promise<{ chatId: string, turns: Turn[] }> {
         if (!message || shouldSkipMessageInExport(message)) continue
         const isUser = message.author.role === 'user'
         if (isUser || !current) {
-            current = { key: message.id, ids: [], prompt: '', reply: '', images: [] }
+            current = { key: message.id, promptIds: [], replyIds: [], prompt: '', reply: '', images: [] }
             turns.push(current)
         }
-        current.ids.push(message.id)
+        if (isUser) current.promptIds.push(message.id)
+        else current.replyIds.push(message.id)
         current.images.push(...messageImages(message).map(src => ({ src, generated: !isUser })))
         const text = messageText(message)
         if (isUser) current.prompt = text
@@ -121,7 +136,10 @@ function PanelInner() {
     const [error, setError] = useState('')
     const [chatId, setChatId] = useState('')
     const [turns, setTurns] = useState<Turn[]>([])
-    const [selected, setSelected] = useState<Set<string>>(new Set())
+    const [parts, setParts] = useState<Record<string, Parts>>({})
+    const [include, setIncludeState] = useState<IncludeParts>(() => ({ ...defaultInclude, ...ScriptStorage.get<IncludeParts>(KEY_INCLUDE_PARTS) }))
+    const includeRef = useRef(include)
+    includeRef.current = include
     const [expanded, setExpanded] = useState<Set<string>>(new Set())
     const [thumbs, setThumbs] = useState<Record<string, string>>({})
     const [newestFirst, setNewestFirst] = useState(false)
@@ -149,11 +167,10 @@ function PanelInner() {
             const result = await scanConversation()
             const sameChat = known.current.chatId === result.chatId
             const previous = known.current.keys
-            setSelected((sel) => {
-                if (!sameChat) return new Set(result.turns.map(t => t.key))
-                const next = new Set<string>()
+            setParts((old) => {
+                const next: Record<string, Parts> = {}
                 for (const t of result.turns) {
-                    if (!previous.has(t.key) || sel.has(t.key)) next.add(t.key)
+                    next[t.key] = sameChat && previous.has(t.key) && old[t.key] ? old[t.key] : { ...includeRef.current }
                 }
                 return next
             })
@@ -191,7 +208,7 @@ function PanelInner() {
 
     useEffect(() => {
         const onQuick = async () => {
-            const ok = await exportToPdf(fileNameFormat)
+            const ok = await withIncludeDefaults(() => exportToPdf(fileNameFormat))
             if (ok) showToast('Print tab opened — choose “Save as PDF”')
         }
         window.addEventListener(QUICK_PDF_EVENT, onQuick)
@@ -254,38 +271,61 @@ function PanelInner() {
     }, [turns, open])
 
     const ordered = useMemo(() => newestFirst ? [...turns].reverse() : turns, [turns, newestFirst])
-    const allChecked = turns.length > 0 && selected.size === turns.length
-    const imageCount = useMemo(() => turns.filter(t => selected.has(t.key)).reduce((n, t) => n + t.images.length, 0), [turns, selected])
+    const selectedCount = turns.filter(t => isTurnOn(t, parts[t.key])).length
+    const allChecked = turns.length > 0 && selectedCount === turns.length
+    const imageCount = turns.filter(t => isTurnOn(t, parts[t.key]) && parts[t.key]?.images).reduce((n, t) => n + t.images.length, 0)
+
+    /** Parts a turn gets when switched on: the Include switches, or everything if those would leave it empty. */
+    const onParts = (turn: Turn): Parts => isTurnOn(turn, include) ? { ...include } : { prompt: true, reply: true, images: true }
+    const offParts: Parts = { prompt: false, reply: false, images: false }
 
     const toggleOne = (index: number, shift: boolean) => {
         const turn = ordered[index]
-        const next = new Set(selected)
-        const value = !next.has(turn.key)
-        if (shift && lastClicked.current != null) {
-            const [a, b] = [Math.min(lastClicked.current, index), Math.max(lastClicked.current, index)]
-            for (let i = a; i <= b; i++) {
-                if (value) next.add(ordered[i].key)
-                else next.delete(ordered[i].key)
-            }
-        }
-        else if (value) {
-            next.add(turn.key)
-        }
-        else {
-            next.delete(turn.key)
-        }
+        const value = !isTurnOn(turn, parts[turn.key])
+        const next = { ...parts }
+        const range = shift && lastClicked.current != null
+            ? ordered.slice(Math.min(lastClicked.current, index), Math.max(lastClicked.current, index) + 1)
+            : [turn]
+        for (const t of range) next[t.key] = value ? onParts(t) : offParts
         lastClicked.current = index
-        setSelected(next)
+        setParts(next)
+    }
+
+    const toggleAll = () => {
+        const next: Record<string, Parts> = {}
+        for (const t of turns) next[t.key] = allChecked ? offParts : onParts(t)
+        setParts(next)
+    }
+
+    const togglePart = (turn: Turn, key: keyof Parts) => {
+        const current = parts[turn.key] ?? offParts
+        setParts({ ...parts, [turn.key]: { ...current, [key]: !current[key] } })
+    }
+
+    /** Panel-wide switch: sets that part on every message and becomes the default. */
+    const setInclude = (key: keyof IncludeParts, value: boolean) => {
+        const nextInclude = { ...include, [key]: value }
+        setIncludeState(nextInclude)
+        ScriptStorage.set(KEY_INCLUDE_PARTS, nextInclude)
+        const next: Record<string, Parts> = {}
+        for (const t of turns) next[t.key] = { ...(parts[t.key] ?? nextInclude), [key]: value }
+        setParts(next)
     }
 
     const doExport = async () => {
-        if (selected.size === 0 || busy) return
+        if (selectedCount === 0 || busy) return
         setBusy('Starting…')
         ScriptStorage.set(KEY_LAST_FORMAT, format)
-        const ids = turns.filter(t => selected.has(t.key)).flatMap(t => t.ids)
+        const map = new Map<string, MessageFilter>()
+        for (const t of turns) {
+            const p = parts[t.key]
+            if (!isTurnOn(t, p)) continue
+            t.promptIds.forEach(id => map.set(id, { text: p.prompt, images: p.images }))
+            t.replyIds.forEach(id => map.set(id, { text: p.reply, images: p.images }))
+        }
         const metaList = enableMeta ? exportMetaList : []
         try {
-            const ok = await withSelection(chatId, ids, async () => {
+            const ok = await withSelection(chatId, filterFromMap(map), async () => {
                 switch (format) {
                     case 'pdf': return exportToPdf(fileNameFormat, setBusy)
                     case 'markdown': return exportToMarkdown(fileNameFormat, metaList)
@@ -335,14 +375,23 @@ function PanelInner() {
                         type="checkbox"
                         className="ce-cb"
                         checked={allChecked}
-                        ref={(el) => { if (el) el.indeterminate = selected.size > 0 && !allChecked }}
-                        onChange={() => setSelected(allChecked ? new Set() : new Set(turns.map(t => t.key)))}
+                        ref={(el) => { if (el) el.indeterminate = selectedCount > 0 && !allChecked }}
+                        onChange={toggleAll}
                     />
-                    <span><b>{selected.size}</b>{` of ${turns.length} selected`}</span>
+                    <span><b>{selectedCount}</b>{` of ${turns.length} selected`}</span>
                 </label>
                 <button className="ce-text-btn" onClick={() => setNewestFirst(!newestFirst)} title="Change order">
                     {newestFirst ? 'Newest first' : 'Oldest first'}
                 </button>
+            </div>
+            <div className="ce-include" role="group" aria-label="Include in export">
+                <span className="ce-include-label">Include</span>
+                {([['prompt', 'Prompts'], ['reply', 'Replies'], ['images', 'Images']] as const).map(([key, label]) => (
+                    <label key={key} className="ce-include-item" title={`Include ${label.toLowerCase()} for every message`}>
+                        <Toggle label="" checked={include[key]} onCheckedUpdate={v => setInclude(key, v)} />
+                        {label}
+                    </label>
+                ))}
             </div>
             <div className="ce-selector-sub">
                 <span className="ce-sub-item" title="New replies and chat switches are picked up automatically">
@@ -369,7 +418,10 @@ function PanelInner() {
                 {phase !== 'error' && phase !== 'scanning' && turns.length === 0 && <p className="ce-selector-empty">No messages found.</p>}
                 {ordered.map((turn, index) => {
                     const isOpen = expanded.has(turn.key)
-                    const isOn = selected.has(turn.key)
+                    const p = parts[turn.key] ?? offParts
+                    const has = hasParts(turn)
+                    const isOn = isTurnOn(turn, p)
+                    const partial = isOn && ((has.prompt && !p.prompt) || (has.reply && !p.reply) || (has.images && !p.images))
                     const n = newestFirst ? turns.length - index : index + 1
                     const shown = turn.images.slice(0, 4)
                     return (
@@ -378,6 +430,7 @@ function PanelInner() {
                                 type="checkbox"
                                 className="ce-cb"
                                 checked={isOn}
+                                ref={(el) => { if (el) el.indeterminate = partial }}
                                 onClick={e => toggleOne(index, (e as MouseEvent).shiftKey)}
                                 onChange={() => {}}
                                 aria-label={`Select message ${n}`}
@@ -392,13 +445,13 @@ function PanelInner() {
                                     setExpanded(next)
                                 }}
                             >
-                                <div className="ce-turn-prompt">
+                                <div className={`ce-turn-prompt${has.prompt && !p.prompt ? ' ce-part-off' : ''}`}>
                                     <span className="ce-turn-n">{n}</span>
                                     {turn.prompt || (turn.images.length ? 'Image' : '(no prompt)')}
                                 </div>
-                                {turn.reply && <div className="ce-turn-reply">{turn.reply}</div>}
+                                {turn.reply && <div className={`ce-turn-reply${!p.reply ? ' ce-part-off' : ''}`}>{turn.reply}</div>}
                                 {shown.length > 0 && (
-                                    <div className="ce-thumbs">
+                                    <div className={`ce-thumbs${!p.images ? ' ce-part-off' : ''}`}>
                                         {shown.map((img, i) => (
                                             // eslint-disable-next-line react/no-array-index-key
                                             <span key={i} className={`ce-thumb${img.generated ? ' ce-thumb-gen' : ''}`} title={img.generated ? 'Generated image' : 'Uploaded image'}>
@@ -409,6 +462,26 @@ function PanelInner() {
                                         {turn.images.length > shown.length && <span className="ce-thumb ce-thumb-more">{`+${turn.images.length - shown.length}`}</span>}
                                     </div>
                                 )}
+                                <div className="ce-parts" onClick={e => e.stopPropagation()}>
+                                    {has.prompt && (
+                                        <button className={`ce-part${p.prompt ? ' ce-part-on' : ''}`} aria-pressed={p.prompt} title="Include your prompt" onClick={() => togglePart(turn, 'prompt')}>
+                                            <span className="ce-part-dot" />
+                                            Prompt
+                                        </button>
+                                    )}
+                                    {has.reply && (
+                                        <button className={`ce-part${p.reply ? ' ce-part-on' : ''}`} aria-pressed={p.reply} title="Include ChatGPT's reply" onClick={() => togglePart(turn, 'reply')}>
+                                            <span className="ce-part-dot" />
+                                            Reply
+                                        </button>
+                                    )}
+                                    {has.images && (
+                                        <button className={`ce-part${p.images ? ' ce-part-on' : ''}`} aria-pressed={p.images} title="Include images" onClick={() => togglePart(turn, 'images')}>
+                                            <span className="ce-part-dot" />
+                                            {`Images · ${turn.images.length}`}
+                                        </button>
+                                    )}
+                                </div>
                             </div>
                         </div>
                     )
@@ -430,8 +503,8 @@ function PanelInner() {
                         </button>
                     ))}
                 </div>
-                <button className={`ce-selector-export${busy ? ' ce-busy' : ''}`} disabled={!!busy || selected.size === 0} onClick={doExport}>
-                    {busy || (selected.size === 0 ? 'Select messages to export' : `Export ${selected.size} ${selected.size === 1 ? 'message' : 'messages'}`)}
+                <button className={`ce-selector-export${busy ? ' ce-busy' : ''}`} disabled={!!busy || selectedCount === 0} onClick={doExport}>
+                    {busy || (selectedCount === 0 ? 'Select messages to export' : `Export ${selectedCount} ${selectedCount === 1 ? 'message' : 'messages'}`)}
                 </button>
             </footer>
 

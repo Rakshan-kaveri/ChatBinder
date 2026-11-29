@@ -5,6 +5,10 @@ import { exportToJson } from '../exporter/json'
 import { exportToMarkdown } from '../exporter/markdown'
 import { exportToPdf } from '../exporter/pdf'
 import { exportToText } from '../exporter/text'
+import { getCurrentChatId } from '../api'
+import { defaultInclude, filterFromDefaults, isFullInclude, KEY_INCLUDE_PARTS, withSelection } from '../utils/selection'
+import type { IncludeParts } from '../utils/selection'
+import { ScriptStorage } from '../utils/storage'
 import { SettingProvider, useSettingContext } from './SettingContext'
 import { SettingDialog } from './SettingDialog'
 import { OPEN_SELECTOR_EVENT } from './SelectorPanel'
@@ -18,6 +22,14 @@ const Icon = {
     copy: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2.5" /><path d="M13 4.5A1.5 1.5 0 0 0 11.5 3h-6A2.5 2.5 0 0 0 3 5.5v6A1.5 1.5 0 0 0 4.5 13" /></svg>,
     json: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5c-1.5 0-2 .75-2 2v2c0 1-.75 2-2 2.5 1.25.5 2 1.5 2 2.5v2c0 1.25.5 2 2 2M13 3.5c1.5 0 2 .75 2 2v2c0 1 .75 2 2 2.5-1.25.5-2 1.5-2 2.5v2c0 1.25-.5 2-2 2" /></svg>,
     settings: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.5" /><path d="M10 2.5v1.75M10 15.75v1.75M17.5 10h-1.75M4.25 10H2.5M15.3 4.7l-1.24 1.24M5.94 14.06 4.7 15.3M15.3 15.3l-1.24-1.24M5.94 5.94 4.7 4.7" /></svg>,
+}
+
+/** One-click exports follow the panel's Include switches (prompts, replies, images). */
+export async function withIncludeDefaults<T>(fn: () => Promise<T>): Promise<T> {
+    const include: IncludeParts = { ...defaultInclude, ...ScriptStorage.get<IncludeParts>(KEY_INCLUDE_PARTS) }
+    if (isFullInclude(include)) return fn()
+    const chatId = await getCurrentChatId()
+    return withSelection(chatId, filterFromDefaults(include), fn)
 }
 
 export function showToast(text: string) {
@@ -70,7 +82,7 @@ function ExportMenu({ anchor, onClose, onSettings }: MenuProps) {
     const run = (fn: () => Promise<unknown>, done?: string) => async () => {
         onClose()
         try {
-            const ok = await fn()
+            const ok = await withIncludeDefaults(fn)
             if (ok !== false && done) showToast(done)
         }
         catch (e) {
