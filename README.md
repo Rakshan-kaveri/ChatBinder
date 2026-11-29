@@ -3,13 +3,15 @@
 A Chrome extension that saves your ChatGPT conversations as **PDF**, Markdown, HTML, Text or JSON.
 
 - **Unlimited.** No daily quota, no trial counter, no account.
-- **Pick the messages you want** in a side panel, then export only those.
-- **Good-looking PDFs:** math (KaTeX), syntax-highlighted code, tables, images, and Hindi/CJK/emoji text.
+- **Pick the messages you want** in a see-through glass side panel (light and dark), then export only those.
+- **Auto-scan:** the panel picks up new replies once they finish and reloads when you switch chats, so you never have to press refresh.
+- **Images included:** uploaded photos, AI-generated images and code-interpreter charts go into the PDF. The panel shows thumbnails, with an **AI** badge on generated ones.
+- **Good-looking PDFs:** math (KaTeX), syntax-highlighted code, tables, and Hindi/CJK/emoji text.
 - **No ads or paywall.** Everything runs in your browser and nothing is sent to any server.
 
-| Select messages | PDF output |
-|---|---|
-| ![Selector panel](docs/selector.png) | ![Sample PDF](docs/sample-pdf.png) |
+| Glass panel (light) | Glass panel (dark) | PDF with images |
+|---|---|---|
+| ![Selector panel](docs/selector.png) | ![Selector panel, dark](docs/selector-dark.png) | ![Sample PDF](docs/sample-pdf.png) |
 
 ## Install (Load unpacked)
 
@@ -22,7 +24,8 @@ The built files in `extension/dist` are committed, so you don't need to build an
 
 ## How to use
 
-- **EXPORT** (floating button, bottom right): opens the **Select Messages** panel. Tick the turns you want, choose a format and press **EXPORT**.
+- **Export** (floating glass button, bottom right): opens the **Select Messages** panel. Tick the turns you want, pick a format (PDF · MD · HTML · TXT · JSON) and press **Export**.
+  - The green **Auto-scan** pill shows the panel is following the chat. Click it to turn auto-scan off.
   - Shift+Click selects a range.
   - Click a message to expand its preview.
   - ⇆ docks the panel on the other side.
@@ -37,6 +40,7 @@ PDFs open in a print tab. Set the destination to **Save as PDF** once; Chrome re
 Open them from ⚙ in the panel, or from **Export → Setting**:
 
 - page format (A4 / Letter / Legal / A3 / A5), margins, font and font size
+- include or leave out images
 - dark mode, page break per prompt, table of contents
 - title, date, model name, link and per-message timestamps (each can be turned off)
 - role labels with your own names ("You" / "ChatGPT"), remove icons, remove page numbers

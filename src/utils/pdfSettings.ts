@@ -12,6 +12,7 @@ export interface PdfSettings {
     fontFamily: FontFamily
     fontSize: number
     darkMode: boolean
+    includeImages: boolean
     pageBreakPerPrompt: boolean
     tableOfContents: boolean
     showTitle: boolean
@@ -34,6 +35,7 @@ export const defaultPdfSettings: PdfSettings = {
     fontFamily: 'system',
     fontSize: 13,
     darkMode: false,
+    includeImages: true,
     pageBreakPerPrompt: false,
     tableOfContents: false,
     showTitle: true,

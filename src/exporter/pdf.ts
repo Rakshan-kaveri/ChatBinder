@@ -22,7 +22,9 @@ export function hasExtensionBridge() {
     return document.documentElement.hasAttribute('data-ce-extension')
 }
 
-export async function exportToPdf(fileNameFormat: string) {
+export type PdfProgress = (step: string) => void
+
+export async function exportToPdf(fileNameFormat: string, onProgress?: PdfProgress) {
     if (!checkIfConversationStarted()) {
         alert(i18n.t('Please start a conversation first'))
         return false
@@ -32,16 +34,20 @@ export async function exportToPdf(fileNameFormat: string) {
         return false
     }
 
+    const settings = getPdfSettings()
+    onProgress?.('Reading chat…')
     const chatId = await getCurrentChatId()
-    const rawConversation = await withImageAssets(await fetchConversation(chatId))
+    const fetched = await fetchConversation(chatId)
+    onProgress?.(settings.includeImages ? 'Loading images…' : 'Building PDF…')
+    const rawConversation = settings.includeImages ? await withImageAssets(fetched) : fetched
     const enableThinking = ScriptStorage.get<boolean>(KEY_THINKING_ENABLED) ?? false
     const conversation = processConversation(rawConversation, { enableThinking, canvasLabels: i18n.t })
+    onProgress?.('Building PDF…')
     if (!conversation.conversationNodes.some(n => n.message && !shouldSkipMessageInExport(n.message))) {
         alert('No messages selected.')
         return false
     }
 
-    const settings = getPdfSettings()
     const html = conversationToPdfHtml(conversation, settings)
     const fileName = getFileNameWithFormat(fileNameFormat, 'pdf', {
         title: conversation.title,
@@ -115,6 +121,9 @@ export function conversationToPdfHtml(conversation: ConversationResult, s: PdfSe
             ]
             content = transformContent(message.content, message.metadata, input => steps.reduce((acc, fn) => fn(acc), input))
         }
+
+        if (!s.includeImages) content = content.replace(/<img\b[^>]*>/g, '')
+        else content = content.replace(/<img\b/g, '<img loading="eager"')
 
         const attachments = getFileAttachmentNames(message)
         const attachmentsHtml = attachments.length
@@ -227,7 +236,8 @@ a { color: ${dark ? '#7ab7ff' : '#0b65c2'}; }
 .user-text { white-space: pre-wrap; margin: 0; }
 .msg-body > :first-child { margin-top: 0; }
 .msg-body > :last-child { margin-bottom: 0; }
-.msg-body img { max-width: 100%; height: auto; border-radius: 8px; break-inside: avoid; }
+.msg-body img { display: block; max-width: 100%; max-height: 70vh; width: auto; height: auto; object-fit: contain; border-radius: 10px; margin: 6px 0; break-inside: avoid; }
+.msg.user .msg-body img { margin-left: auto; }
 p, li { orphans: 2; widows: 2; }
 h1, h2, h3, h4 { break-after: avoid; line-height: 1.3; }
 pre { background: ${codeBg}; border: 1px solid ${border}; border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; font-size: 0.86em; }

@@ -62,6 +62,7 @@ export function PdfSettingsSection() {
                     <Row label={`Font size (${s.fontSize}px)`}>
                         <input type="range" className="ce-range" min="9" max="20" step="1" value={s.fontSize} onInput={e => update({ fontSize: Number(e.currentTarget.value) })} />
                     </Row>
+                    {toggle('includeImages', 'Include images', 'Uploaded, generated and chart images')}
                     {toggle('darkMode', 'Dark mode')}
                     {toggle('pageBreakPerPrompt', 'Page break per prompt', 'Each of your prompts starts on a new page')}
                     {toggle('tableOfContents', 'Table of contents')}

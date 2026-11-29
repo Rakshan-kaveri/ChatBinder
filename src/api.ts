@@ -515,7 +515,7 @@ async function fetchImageFromPointer(uri: string) {
     const cached = await getCachedImage(uri)
     if (cached) return cached
 
-    const pointer = uri.replace('sediment://', '')
+    const pointer = uri.replace(/^(sediment|file-service):\/\//, '')
     const imageDetails = await fetchApi<ApiFileDownload>(fileDownloadApi(pointer))
     if (imageDetails.status === 'error') {
         console.error('Failed to fetch image asset', imageDetails.error_code, imageDetails.error_message)
@@ -625,10 +625,36 @@ export async function replaceImageSources(
 
 /** avoid errors in parsing multimodal parts we don't understand */
 function replaceImageAssets(conversation: ApiConversation): Promise<void> {
-    return replaceImageSources(conversation, async (src) => {
-        if (!src.startsWith('sediment://')) return null
+    return replaceImageSources(conversation, resolveImageSrc)
+}
+
+/**
+ * Turns an image reference from the API into something an <img> can show
+ * anywhere: uploaded and generated images (`sediment://`, `file-service://`)
+ * become data uris, and remote links (code-interpreter charts) are inlined
+ * when the host allows it. Returns null to keep the source as it is.
+ */
+export async function resolveImageSrc(src: string): Promise<string | null> {
+    if (src.startsWith('sediment://') || src.startsWith('file-service://')) {
         return fetchImageFromPointer(src)
-    })
+    }
+    if (/^https:\/\//.test(src)) {
+        const cached = await getCachedImage(src)
+        if (cached) return cached
+        try {
+            const response = await fetch(src)
+            if (!response.ok) return null
+            const blob = await response.blob()
+            if (!blob.type.startsWith('image/')) return null
+            const dataUrl = await blobToDataURL(blob)
+            await setCachedImage(src, dataUrl)
+            return dataUrl
+        }
+        catch {
+            return null
+        }
+    }
+    return null
 }
 
 export async function fetchConversation(chatId: string): Promise<ApiConversationWithId> {
