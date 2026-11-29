@@ -51,6 +51,10 @@ Open them from ⚙ in the panel, or from **Export → Setting**:
 
 Thinking-process export, sources, file-name format and the other options are in the same dialog.
 
+## Privacy
+
+ChatSaver collects no data. Everything runs in your browser. See [PRIVACY.md](PRIVACY.md).
+
 ## Build from source
 
 ```bash
