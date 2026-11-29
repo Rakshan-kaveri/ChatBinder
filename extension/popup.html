@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="32" height="32" />
+    <div>
+      <h1>ChatSaver</h1>
+      <p>ChatGPT to PDF, Markdown &amp; more</p>
+    </div>
+  </header>
+  <main id="on-chat" hidden>
+    <button id="select" class="primary">Select messages &amp; export</button>
+    <button id="quick">Save whole chat as PDF</button>
+    <p class="hint">Settings: open the selector and click ⚙, or use “Export → Setting” in the ChatGPT sidebar.</p>
+  </main>
+  <main id="off-chat" hidden>
+    <p>Open a conversation on ChatGPT to export it.</p>
+    <button id="open" class="primary">Open ChatGPT</button>
+  </main>
+  <footer>Unlimited · Free · <a href="https://github.com/pionxzh/chatgpt-exporter" target="_blank">Based on pionxzh/chatgpt-exporter</a></footer>
+  <script src="popup.js"></script>
+</body>
+</html>
