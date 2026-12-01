@@ -237,8 +237,16 @@ ${body}
   function documentCss(kind) {
     const s = GCS.settings
     const pdf = kind === 'pdf'
+    // Every page-margin box is defined (empty unless it shows our page number),
+    // so Chrome doesn't print its own date, title and URL in the margins.
+    const showNumber = !s.removePageNumber && s.pageMargin !== 'none'
+    const boxes = ['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center']
+      .map(b => `@${b} { content: "" }`).join(' ')
+    const number = showNumber
+      ? `@bottom-right { content: counter(page) " / " counter(pages); font: 9pt ${FONTS.system}; color: #80868b; }`
+      : '@bottom-right { content: "" }'
     const page = pdf
-      ? `@page { size: ${s.pageFormat}; margin: ${MARGINS[s.pageMargin] ?? '18mm'}; ${s.removePageNumber || s.pageMargin === 'none' ? '' : `@bottom-right { content: counter(page) " / " counter(pages); font: 9pt ${FONTS.system}; color: #80868b; }`} }`
+      ? `@page { size: ${s.pageFormat}; margin: ${MARGINS[s.pageMargin] ?? '18mm'}; ${boxes} ${number} }`
       : ''
     return `
 ${page}

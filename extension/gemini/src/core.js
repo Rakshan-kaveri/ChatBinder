@@ -25,9 +25,10 @@
     pageBreakPerPrompt: false,
     tableOfContents: false,
     showTitle: true,
-    showDate: true,
-    showLink: true,
-    showModel: true,
+    headerV2: true,
+    showDate: false,
+    showLink: false,
+    showModel: false,
     showRoleLabels: true,
     userLabel: 'You',
     assistantLabel: 'Gemini',
@@ -45,7 +46,12 @@
 
   GCS.settingsReady = chrome.storage.sync.get('settings').then((r) => {
     const saved = r.settings || {}
+    // v2.1: the date / model / link line under the PDF title is off by
+    // default. Switch it off once for settings saved before that.
+    if (r.settings && !saved.headerV2) Object.assign(saved, { showDate: false, showLink: false, showModel: false })
+    saved.headerV2 = true
     Object.assign(GCS.settings, saved, { include: { ...GCS.defaults.include, ...(saved.include || {}) } })
+    if (r.settings) chrome.storage.sync.set({ settings: GCS.settings }).catch(() => {})
   }).catch(() => {})
 
   GCS.saveSettings = (patch) => {

@@ -39,9 +39,9 @@ export const defaultPdfSettings: PdfSettings = {
     pageBreakPerPrompt: false,
     tableOfContents: false,
     showTitle: true,
-    showDate: true,
-    showLink: true,
-    showModel: true,
+    showDate: false,
+    showLink: false,
+    showModel: false,
     showMessageTime: false,
     showRoleLabels: true,
     userLabel: 'You',
@@ -52,11 +52,22 @@ export const defaultPdfSettings: PdfSettings = {
     autoClosePrintTab: true,
 }
 
+const KEY_PDF_HEADER_V2 = 'exporter:pdf_header_v2'
+
 export function getPdfSettings(): PdfSettings {
-    return { ...defaultPdfSettings, ...(ScriptStorage.get<Partial<PdfSettings>>(KEY_PDF_SETTINGS) ?? {}) }
+    const saved = ScriptStorage.get<Partial<PdfSettings>>(KEY_PDF_SETTINGS)
+    // v2.1: the date / model / link line under the PDF title is off by
+    // default. Switch it off once for settings saved before that.
+    if (saved && !ScriptStorage.get<boolean>(KEY_PDF_HEADER_V2)) {
+        Object.assign(saved, { showDate: false, showLink: false, showModel: false })
+        ScriptStorage.set(KEY_PDF_SETTINGS, saved)
+    }
+    if (saved) ScriptStorage.set(KEY_PDF_HEADER_V2, true)
+    return { ...defaultPdfSettings, ...(saved ?? {}) }
 }
 
 export function setPdfSettings(value: PdfSettings) {
     ScriptStorage.set(KEY_PDF_SETTINGS, value)
+    ScriptStorage.set(KEY_PDF_HEADER_V2, true)
     window.dispatchEvent(new CustomEvent('ce-pdf-settings', { detail: value }))
 }

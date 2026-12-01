@@ -202,12 +202,17 @@ function pdfCss(s: PdfSettings) {
     const bubble = dark ? '#303030' : '#f4f4f4'
     const border = dark ? '#424242' : '#e5e5e5'
     const codeBg = dark ? '#171717' : '#f6f8fa'
+    // Every page-margin box is defined (empty unless it shows our page number),
+    // so Chrome doesn't print its own date, title and URL in the margins.
     const pageNumber = s.removePageNumber
-        ? ''
-        : `@bottom-center { content: counter(page) " / " counter(pages); font: 9pt ${FONTS.system}; color: ${muted}; }`
+        ? '""'
+        : `counter(page) " / " counter(pages); font: 9pt ${FONTS.system}; color: ${muted}`
+    const marginBoxes = ['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-right']
+        .map(box => `@${box} { content: "" }`)
+        .join(' ')
 
     return `
-@page { size: ${s.pageFormat}; margin: ${MARGINS[s.pageMargin]}; ${pageNumber} }
+@page { size: ${s.pageFormat}; margin: ${MARGINS[s.pageMargin]}; ${marginBoxes} @bottom-center { content: ${pageNumber}; } }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 html, body { background: ${bg}; color: ${fg}; }

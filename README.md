@@ -93,7 +93,7 @@ PDFs open in a print tab. Set the destination to **Save as PDF** once; Chrome re
 Open them from ⚙ in the panel or **Export → Export settings**. Each site keeps its own settings:
 
 - **PDF page:** page size (A4 / Letter / Legal / A3 / A5), margins, font and size, dark mode, include images, page break per prompt, table of contents, page numbers
-- **Header:** title, date, model name, chat link, message timestamps (each can be turned off)
+- **Header:** chat title, plus optional date, model name, chat link and message timestamps (off by default)
 - **Messages:** role labels with your own names, remove icons
 - **General:** file-name format, thinking process, sources, metadata, images in Markdown/JSON
 - **Behaviour:** fallback Export button, auto-close the print tab

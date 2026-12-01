@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ChatBinder - Save AI Chats as PDF & Markdown",
   "short_name": "ChatBinder",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Save ChatGPT and Gemini chats as PDF, Markdown, HTML, Text or JSON. Pick the messages, prompts and images you want. Free.",
   "homepage_url": "https://github.com/Rakshan-kaveri/ChatBinder",
   "minimum_chrome_version": "111",
