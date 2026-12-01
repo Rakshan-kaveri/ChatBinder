@@ -2,6 +2,8 @@
 
 A Chrome extension that saves your ChatGPT conversations as **PDF**, Markdown, HTML, Text or JSON.
 
+**[⬇️ Download ChatSaver.zip](https://github.com/Rakshan-kaveri/GPT-CHATSAVER/raw/main/download/ChatSaver.zip)** · [How to install](#install-in-chrome-about-2-minutes)
+
 - **Unlimited.** No daily quota, no trial counter, no account.
 - **Feels like part of ChatGPT:** an **Export** button sits next to **Share** in the top bar, with a ChatGPT-style menu and side panel in light and dark.
 - **Pick exactly what goes in:** choose messages in the side panel, and for each one switch **Prompt**, **Reply** and **Images** on or off. **Include** switches do the same for every message at once.
@@ -14,14 +16,55 @@ A Chrome extension that saves your ChatGPT conversations as **PDF**, Markdown, H
 |---|---|---|---|
 | ![Export menu](docs/menu.png) | ![Selector panel, dark](docs/selector-dark.png) | ![Selector panel](docs/selector.png) | ![Sample PDF](docs/sample-pdf.png) |
 
-## Install (Load unpacked)
+## Install in Chrome (about 2 minutes)
 
-1. Download this repo: **Code → Download ZIP** and unzip it, or `git clone` it.
-2. Open `chrome://extensions` and turn on **Developer mode** (top right).
-3. Click **Load unpacked** and choose the **`extension`** folder inside the repo.
-4. Open (or reload) a chat on [chatgpt.com](https://chatgpt.com).
+ChatSaver isn't on the Chrome Web Store yet, so you add it yourself. It's free, and you don't need to build anything.
 
-The built files in `extension/dist` are committed, so you don't need to build anything.
+### ⬇️ [Download ChatSaver.zip](https://github.com/Rakshan-kaveri/GPT-CHATSAVER/raw/main/download/ChatSaver.zip)
+
+**1. Unzip the file.** Right-click **ChatSaver.zip** and choose **Extract All…** (Windows), or double-click it (Mac). You get a folder called **ChatSaver**. Keep it somewhere you won't delete by accident, such as `Documents`, because Chrome loads the extension from this folder every time it starts.
+
+**2. Open the extensions page.** Type `chrome://extensions` in the address bar and press Enter. Then turn on **Developer mode** in the top-right corner.
+
+![Turn on Developer mode](docs/install/install-1-developer-mode.png)
+
+**3. Click Load unpacked** and select the **ChatSaver** folder from step 1. Pick the folder that has `manifest.json` directly inside it.
+
+![Click Load unpacked](docs/install/install-2-load-unpacked.png)
+
+**4. Done.** ChatSaver now appears in your extensions list.
+
+![ChatSaver installed](docs/install/install-3-installed.png)
+
+Optionally, pin it to the toolbar: click the puzzle-piece icon 🧩 next to the address bar, then the pin 📌 next to ChatSaver.
+
+**5. Use it.** Open a chat on [chatgpt.com](https://chatgpt.com), or reload the tab if it was already open. Click **Export**, next to **Share** at the top right.
+
+![Export button next to Share](docs/install/install-4-export-button.png)
+
+### Other browsers
+
+The same steps work in **Microsoft Edge** (`edge://extensions`; Developer mode is in the left sidebar), **Brave** (`brave://extensions`) and other Chromium browsers.
+
+### Updating to a new version
+
+1. Download the latest **ChatSaver.zip** from the link above.
+2. Unzip it and replace the contents of your old **ChatSaver** folder with the new files.
+3. On `chrome://extensions`, click the reload icon ↻ on the ChatSaver card, then reload your ChatGPT tab.
+
+Your settings are kept.
+
+### Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| **"Manifest file is missing or unreadable"** | You selected the wrong folder. Choose the folder that contains `manifest.json` directly, not a folder one level above it. |
+| **No Export button in ChatGPT** | Reload the ChatGPT tab after installing. Also check that ChatSaver is switched on in `chrome://extensions`. |
+| **The extension disappeared** | The **ChatSaver** folder was moved or deleted. Put it back, or load it again from its new location. |
+| **Chrome warns about developer mode extensions** | This is normal for extensions added with Load unpacked. Keep developer mode on, or ChatSaver gets switched off. |
+| **PDF opens a print window** | That's expected. Set **Destination** to **Save as PDF** and click **Save**. Chrome remembers the choice. |
+
+For developers: you can also `git clone` this repo and load the **`extension`** folder directly. The built files in `extension/dist` are committed.
 
 ## How to use
 
