@@ -1,26 +1,31 @@
-# ChatSaver: ChatGPT to PDF, Markdown & more
+# ChatSaver: Export ChatGPT & Gemini chats to PDF, Markdown & more
 
-A Chrome extension that saves your ChatGPT conversations as **PDF**, Markdown, HTML, Text or JSON.
+One browser extension that saves your **ChatGPT** and **Google Gemini** conversations as **PDF**, Markdown, HTML, Text, JSON or PNG.
 
-**[⬇️ Download ChatSaver.zip](https://github.com/Rakshan-kaveri/GPT-CHATSAVER/raw/main/download/ChatSaver.zip)** · [How to install](#install-in-chrome-about-2-minutes)
+**[⬇️ Download ChatSaver.zip](https://github.com/Rakshan-kaveri/ChatSaver/raw/main/download/ChatSaver.zip)** · [How to install](#install-in-chrome-about-2-minutes)
 
-- **Unlimited.** No daily quota, no trial counter, no account.
-- **Feels like part of ChatGPT:** an **Export** button sits next to **Share** in the top bar, with a ChatGPT-style menu and side panel in light and dark.
-- **Pick exactly what goes in:** choose messages in the side panel, and for each one switch **Prompt**, **Reply** and **Images** on or off. **Include** switches do the same for every message at once.
-- **Auto-scan:** the panel picks up new replies once they finish and reloads when you switch chats, so you never have to press refresh.
-- **Images included:** uploaded photos, AI-generated images and code-interpreter charts go into the PDF. The panel shows thumbnails, with an **AI** badge on generated ones.
-- **Good-looking PDFs:** math (KaTeX), syntax-highlighted code, tables, and Hindi/CJK/emoji text.
-- **No ads or paywall.** Everything runs in your browser and nothing is sent to any server.
+| Works on | Where the button is |
+|---|---|
+| **ChatGPT** (chatgpt.com, chat.openai.com) | **Export** next to **Share** in the top bar |
+| **Gemini** (gemini.google.com) | **Export** in Gemini's top bar, next to the ⋮ menu |
 
-| Export menu (next to Share) | Select messages (dark) | Select messages (light) | PDF with images |
-|---|---|---|---|
-| ![Export menu](docs/menu.png) | ![Selector panel, dark](docs/selector-dark.png) | ![Selector panel](docs/selector.png) | ![Sample PDF](docs/sample-pdf.png) |
+- **Unlimited and free.** No daily quota, no trial counter, no account.
+- **Feels like part of each site:** the Export button, menu and side panel follow ChatGPT's or Gemini's own look, in light and dark.
+- **Pick exactly what goes in:** choose messages in the side panel, and switch **Prompt**, **Reply** and **Images** on or off for each one. **Include** switches do the same for every message at once.
+- **Auto-scan:** the panel picks up new replies once they finish and reloads when you switch chats.
+- **Images included:** uploaded photos, AI-generated images and charts go into the PDF, with thumbnails in the panel.
+- **Good-looking PDFs:** math (KaTeX), syntax-highlighted code, tables, thinking process, sources, and Hindi/Kannada/CJK/emoji text.
+- **Private:** everything runs in your browser and nothing is sent to any server of ours. See [PRIVACY.md](PRIVACY.md).
+
+| Export menu (ChatGPT) | Select messages | PDF with images |
+|---|---|---|
+| ![Export menu](docs/menu.png) | ![Selector panel](docs/selector.png) | ![Sample PDF](docs/sample-pdf.png) |
 
 ## Install in Chrome (about 2 minutes)
 
 ChatSaver isn't on the Chrome Web Store yet, so you add it yourself. It's free, and you don't need to build anything.
 
-### ⬇️ [Download ChatSaver.zip](https://github.com/Rakshan-kaveri/GPT-CHATSAVER/raw/main/download/ChatSaver.zip)
+### ⬇️ [Download ChatSaver.zip](https://github.com/Rakshan-kaveri/ChatSaver/raw/main/download/ChatSaver.zip)
 
 **1. Unzip the file.** Right-click **ChatSaver.zip** and choose **Extract All…** (Windows), or double-click it (Mac). You get a folder called **ChatSaver**. Keep it somewhere you won't delete by accident, such as `Documents`, because Chrome loads the extension from this folder every time it starts.
 
@@ -38,7 +43,7 @@ ChatSaver isn't on the Chrome Web Store yet, so you add it yourself. It's free, 
 
 Optionally, pin it to the toolbar: click the puzzle-piece icon 🧩 next to the address bar, then the pin 📌 next to ChatSaver.
 
-**5. Use it.** Open a chat on [chatgpt.com](https://chatgpt.com), or reload the tab if it was already open. Click **Export**, next to **Share** at the top right.
+**5. Use it.** Open a chat on [chatgpt.com](https://chatgpt.com) or [gemini.google.com](https://gemini.google.com), or reload the tab if it was already open. Click **Export** in the top bar (next to **Share** in ChatGPT).
 
 ![Export button next to Share](docs/install/install-4-export-button.png)
 
@@ -59,40 +64,39 @@ Your settings are kept.
 | Problem | Fix |
 |---|---|
 | **"Manifest file is missing or unreadable"** | You selected the wrong folder. Choose the folder that contains `manifest.json` directly, not a folder one level above it. |
-| **No Export button in ChatGPT** | Reload the ChatGPT tab after installing. Also check that ChatSaver is switched on in `chrome://extensions`. |
+| **No Export button** | Reload the ChatGPT or Gemini tab after installing. Also check that ChatSaver is switched on in `chrome://extensions`. |
 | **The extension disappeared** | The **ChatSaver** folder was moved or deleted. Put it back, or load it again from its new location. |
 | **Chrome warns about developer mode extensions** | This is normal for extensions added with Load unpacked. Keep developer mode on, or ChatSaver gets switched off. |
 | **PDF opens a print window** | That's expected. Set **Destination** to **Save as PDF** and click **Save**. Chrome remembers the choice. |
 
-For developers: you can also `git clone` this repo and load the **`extension`** folder directly. The built files in `extension/dist` are committed.
+For developers: you can also `git clone` this repo and load the **`extension`** folder directly. The built ChatGPT files in `extension/dist` are committed, and the Gemini part (`extension/gemini`) needs no build.
 
 ## How to use
 
-- **Export** (top bar, next to Share) opens a menu with:
-  - **Select messages…**: opens the side panel. Tick the turns you want, pick PDF / Markdown / HTML / Text / JSON, and press **Export**. Shift+Click selects a range, and clicking a message expands its preview.
-  - **Prompt / Reply / Images** (under each message): leave out your question, ChatGPT's answer or the pictures for that message only. For example, turn off Prompt to keep just the answer, or turn off Images to keep only the text.
-  - **Include: Prompts · Replies · Images** (top of the panel): set a part for every message at once. One-click exports from the menu follow these too, so with Prompts off, **Download PDF** gives you only ChatGPT's answers.
-  - **Auto-scan** (switch in the panel): new replies are added after they finish, and the panel follows you when you switch chats.
-  - **Download PDF**, **Markdown**, **HTML**, **JSON** and **Copy as text** export the whole chat in one click.
-  - **Export settings**.
-- If a ChatGPT layout has no room in the top bar, a small **Export** button appears at the top right instead.
-- **Sidebar → Export**: the original full menu (Screenshot, Export All, and more).
-- **Toolbar icon**: the same actions from the extension popup.
+Click **Export** in the top bar of a chat. The menu has:
 
-PDFs open in a print tab. Set the destination to **Save as PDF** once; Chrome remembers it after that. The file is named after the chat, using your file-name format.
+- **Select messages…** opens the side panel:
+  - tick the turns you want (Shift+Click selects a range; click a message to preview it)
+  - switch **Prompt / Reply / Images** on or off for a single message
+  - **Include: Prompts · Replies · Images** sets a part for every message at once. One-click exports follow it too, so with Prompts off, **Download PDF** gives you only the AI's answers
+  - **Auto-scan** keeps the list up to date
+  - pick a format and press **Export**
+- **One-click exports** of the whole chat: Download PDF, Markdown, HTML, JSON and Copy as text. Gemini also has Plain text and Screenshot (PNG); ChatGPT's sidebar **Export** menu adds Screenshot and Export All.
+- **Export settings.**
 
-### PDF settings
+The **toolbar icon** opens the same actions for whichever site is open.
 
-Open them from ⚙ in the panel, or from **Export → Setting**:
+PDFs open in a print tab. Set the destination to **Save as PDF** once; Chrome remembers it after that. The file is named after the chat.
 
-- page format (A4 / Letter / Legal / A3 / A5), margins, font and font size
-- include or leave out images
-- dark mode, page break per prompt, table of contents
-- title, date, model name, link and per-message timestamps (each can be turned off)
-- role labels with your own names ("You" / "ChatGPT"), remove icons, remove page numbers
-- show or hide the fallback Export button, auto-close the print tab
+### Settings
 
-Thinking-process export, sources, file-name format and the other options are in the same dialog.
+Open them from ⚙ in the panel or **Export → Export settings**. Each site keeps its own settings:
+
+- **PDF page:** page size (A4 / Letter / Legal / A3 / A5), margins, font and size, dark mode, include images, page break per prompt, table of contents, page numbers
+- **Header:** title, date, model name, chat link, message timestamps (each can be turned off)
+- **Messages:** role labels with your own names, remove icons
+- **General:** file-name format, thinking process, sources, metadata, images in Markdown/JSON
+- **Behaviour:** fallback Export button, auto-close the print tab
 
 ## Privacy
 
@@ -102,21 +106,31 @@ ChatSaver collects no data. Everything runs in your browser. See [PRIVACY.md](PR
 
 ```bash
 pnpm install
-pnpm build:extension   # -> extension/dist (content script, print page, KaTeX assets)
-pnpm test
+pnpm build:extension   # ChatGPT part -> extension/dist
+pnpm test              # ChatGPT unit tests (vitest)
+pnpm test:gemini       # Gemini checks (jsdom, Gemini-shaped page)
+pnpm zip               # packs extension/ into ChatSaver.zip for the stores
 ```
 
-`pnpm build` still produces the original userscript (`dist/chatgpt.user.js`) for Tampermonkey.
+### Project layout
 
-### How it works
+| Path | What it is |
+|---|---|
+| `extension/manifest.json` | One Manifest V3 extension for both sites |
+| `extension/background.js` | Shared service worker: print jobs for both sites, Gemini image downloads |
+| `extension/popup.*` | Toolbar popup; shows the actions for the open site |
+| `src/` → `extension/dist/` | ChatGPT part (TypeScript + Preact), built by Vite. Reads chats from ChatGPT's own conversation API |
+| `extension/bridge.js`, `extension/print.*` | ChatGPT messaging bridge and PDF print page |
+| `extension/gemini/` | Gemini part (plain JavaScript, no build). Reads the open chat from the page, since Gemini has no public chat API |
+| `extension/gemini/print.*` | Gemini PDF/PNG print page |
+| `tests/`, `tests/gemini/` | Tests for each part |
 
-- `extension/manifest.json` (MV3) injects the exporter (`extension/dist/content.js`) into chatgpt.com in the page's main world, so it can use ChatGPT's own conversation API.
-- `extension/bridge.js` relays messages between the page, the popup and `background.js`.
-- PDF export (`src/exporter/pdf.ts`) builds print-ready HTML. `extension/print.html` then renders the math and code highlighting and opens Chrome's print dialog.
-- Message selection (`src/utils/selection.ts`) filters what every exporter sees.
+Permissions: `storage` (Gemini settings), `webRequest` and access to `*.googleusercontent.com` (to download images from Gemini chats; read-only), access to `gemini.google.com`. The ChatGPT part needs no extra permissions.
 
 ## Credits & license
 
-Built on **[pionxzh/chatgpt-exporter](https://github.com/pionxzh/chatgpt-exporter)** (MIT), which provides the conversation fetching and the Markdown/HTML/JSON/PNG exporters. This project adds the Chrome extension packaging, the PDF exporter, the message selector, PDF settings and the floating export button.
+The ChatGPT part is built on **[pionxzh/chatgpt-exporter](https://github.com/pionxzh/chatgpt-exporter)** (MIT). Bundled libraries and their licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-MIT License. See [LICENSE](LICENSE). Not affiliated with OpenAI.
+MIT License. See [LICENSE](LICENSE).
+
+ChatSaver is an independent project, not affiliated with, endorsed by or sponsored by OpenAI or Google. ChatGPT is a trademark of OpenAI; Gemini is a trademark of Google LLC.

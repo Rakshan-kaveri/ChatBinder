@@ -10,27 +10,51 @@
       <img src="icons/icon48.png" alt="" width="36" height="36" />
       <div>
         <h1>ChatSaver</h1>
-        <p>ChatGPT to PDF, Markdown &amp; more</p>
+        <p id="subtitle">ChatGPT &amp; Gemini to PDF, Markdown &amp; more</p>
       </div>
       <span class="badge">FREE</span>
     </header>
-    <main id="on-chat" hidden>
-      <button id="select" class="primary">
+
+    <!-- On chatgpt.com -->
+    <main id="on-chatgpt" hidden>
+      <button data-site="chatgpt" data-cmd="open-selector" class="primary">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
         Select messages &amp; export
       </button>
-      <button id="quick">
+      <button data-site="chatgpt" data-cmd="quick-pdf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
         Save whole chat as PDF
       </button>
       <p class="hint">Or use the Export button next to Share in ChatGPT</p>
     </main>
+
+    <!-- On gemini.google.com -->
+    <main id="on-gemini" hidden>
+      <button data-site="gemini" data-cmd="open-selector" class="primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
+        Select messages &amp; export
+      </button>
+      <button data-site="gemini" data-cmd="quick-pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+        Save whole chat as PDF
+      </button>
+      <div class="row">
+        <button data-site="gemini" data-cmd="markdown" class="small">Markdown</button>
+        <button data-site="gemini" data-cmd="html" class="small">HTML</button>
+        <button data-site="gemini" data-cmd="png" class="small">PNG</button>
+        <button data-site="gemini" data-cmd="settings" class="small" title="Export settings" aria-label="Export settings">⚙</button>
+      </div>
+      <p class="hint">Or use the Export button in Gemini’s top bar</p>
+    </main>
+
+    <!-- Anywhere else -->
     <main id="off-chat" hidden>
-      <p>Open a conversation on ChatGPT to export it.</p>
-      <button id="open" class="primary">Open ChatGPT</button>
+      <p>Open a chat on ChatGPT or Gemini to export it.</p>
+      <button id="open-chatgpt" class="primary">Open ChatGPT</button>
+      <button id="open-gemini">Open Gemini</button>
     </main>
   </div>
-  <footer>Unlimited · Open source · <a href="https://github.com/Rakshan-kaveri/GPT-CHATSAVER" target="_blank">GitHub</a></footer>
+  <footer>Unlimited · Open source · <a href="https://github.com/Rakshan-kaveri/ChatSaver" target="_blank">GitHub</a></footer>
   <script src="popup.js"></script>
 </body>
 </html>

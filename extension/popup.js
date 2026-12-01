@@ -1,26 +1,33 @@
-const isChatGPT = url => /^https:\/\/(chatgpt\.com|chat\.openai\.com)\//.test(url || '')
+// One popup for both sites: shows the actions for the site in the active tab.
+const SITES = {
+  chatgpt: { test: url => /^https:\/\/(chatgpt\.com|chat\.openai\.com)\//.test(url || ''), type: 'ce-cmd', name: 'ChatGPT' },
+  gemini: { test: url => /^https:\/\/gemini\.google\.com\//.test(url || ''), type: 'gcs-cmd', name: 'Gemini' },
+}
 
 async function main() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
-  const onChat = tab && isChatGPT(tab.url)
-  document.getElementById(onChat ? 'on-chat' : 'off-chat').hidden = false
+  const site = Object.keys(SITES).find(key => SITES[key].test(tab?.url))
+  document.getElementById(site ? `on-${site}` : 'off-chat').hidden = false
 
-  const send = async (cmd) => {
-    try {
-      await chrome.tabs.sendMessage(tab.id, { type: 'ce-cmd', cmd })
-      window.close()
-    }
-    catch {
-      document.querySelector('.hint').textContent = 'Reload the ChatGPT tab once, then try again.'
-    }
-  }
-
-  document.getElementById('select')?.addEventListener('click', () => send('open-selector'))
-  document.getElementById('quick')?.addEventListener('click', () => send('quick-pdf'))
-  document.getElementById('open')?.addEventListener('click', () => {
-    chrome.tabs.create({ url: 'https://chatgpt.com/' })
-    window.close()
+  document.querySelectorAll('[data-cmd]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const { type, name } = SITES[button.dataset.site]
+      try {
+        await chrome.tabs.sendMessage(tab.id, { type, cmd: button.dataset.cmd })
+        window.close()
+      }
+      catch {
+        button.closest('main').querySelector('.hint').textContent = `Reload the ${name} tab once, then try again.`
+      }
+    })
   })
+
+  const open = (url) => {
+    chrome.tabs.create({ url })
+    window.close()
+  }
+  document.getElementById('open-chatgpt').addEventListener('click', () => open('https://chatgpt.com/'))
+  document.getElementById('open-gemini').addEventListener('click', () => open('https://gemini.google.com/app'))
 }
 
 main()

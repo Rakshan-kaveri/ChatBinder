@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "ChatSaver - ChatGPT to PDF, Markdown & more",
+  "name": "ChatSaver - Export ChatGPT & Gemini Chats to PDF",
   "short_name": "ChatSaver",
-  "version": "1.3.1",
-  "description": "Save ChatGPT conversations as PDF, Markdown, HTML, Text or JSON. Pick the messages you want. Unlimited, free, open source.",
-  "homepage_url": "https://github.com/Rakshan-kaveri/GPT-CHATSAVER",
+  "version": "2.0.0",
+  "description": "Save ChatGPT and Gemini chats as PDF, Markdown, HTML, Text or JSON. Pick the messages, prompts and images you want. Free.",
+  "homepage_url": "https://github.com/Rakshan-kaveri/ChatSaver",
   "minimum_chrome_version": "111",
   "icons": {
     "16": "icons/icon16.png",
@@ -24,7 +24,14 @@
   "background": {
     "service_worker": "background.js"
   },
-  "permissions": [],
+  "permissions": [
+    "storage",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*",
+    "https://*.googleusercontent.com/*"
+  ],
   "content_scripts": [
     {
       "matches": [
@@ -49,6 +56,33 @@
       ],
       "run_at": "document_end",
       "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "gemini/src/page-helper.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "gemini/vendor/jszip.min.js",
+        "gemini/src/core.js",
+        "gemini/src/extract.js",
+        "gemini/src/convert.js",
+        "gemini/src/exporters.js",
+        "gemini/src/ui.js"
+      ],
+      "css": [
+        "gemini/src/content.css"
+      ],
+      "run_at": "document_idle"
     }
   ]
 }

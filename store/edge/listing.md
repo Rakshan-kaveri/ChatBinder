@@ -47,7 +47,7 @@ OTHER FORMATS
 PRIVATE BY DESIGN
 • No account, no sign-up, no ads, no tracking, no analytics.
 • Nothing is sent to any server except ChatGPT itself. Your chats never leave your browser.
-• Open source under the MIT license: https://github.com/Rakshan-kaveri/GPT-CHATSAVER
+• Open source under the MIT license: https://github.com/Rakshan-kaveri/ChatSaver
 
 Built on the open-source ChatGPT Exporter by pionxzh (MIT). ChatSaver is an independent project and is not affiliated with, endorsed by or sponsored by OpenAI. ChatGPT is a trademark of OpenAI.
 ```
@@ -66,11 +66,11 @@ AI chat backup
 
 ## Website
 
-https://github.com/Rakshan-kaveri/GPT-CHATSAVER
+https://github.com/Rakshan-kaveri/ChatSaver
 
 ## Support contact
 
-https://github.com/Rakshan-kaveri/GPT-CHATSAVER/issues
+https://github.com/Rakshan-kaveri/ChatSaver/issues
 
 ## Privacy page
 
@@ -92,7 +92,7 @@ The content scripts run only on chatgpt.com and chat.openai.com. They add the Ex
 
 **Privacy policy URL**
 
-https://github.com/Rakshan-kaveri/GPT-CHATSAVER/blob/main/PRIVACY.md
+https://github.com/Rakshan-kaveri/ChatSaver/blob/main/PRIVACY.md
 
 ## Notes for certification
 
