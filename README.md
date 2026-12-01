@@ -1,8 +1,8 @@
-# ChatSaver: Export ChatGPT & Gemini chats to PDF, Markdown & more
+# ChatBinder: Save AI chats as PDF, Markdown & more
 
-One browser extension that saves your **ChatGPT** and **Google Gemini** conversations as **PDF**, Markdown, HTML, Text, JSON or PNG.
+One browser extension that saves your **ChatGPT** and **Google Gemini** chats as **PDF**, Markdown, HTML, Text, JSON or PNG.
 
-**[⬇️ Download ChatSaver.zip](https://github.com/Rakshan-kaveri/ChatSaver/raw/main/download/ChatSaver.zip)** · [How to install](#install-in-chrome-about-2-minutes)
+**[⬇️ Download ChatBinder.zip](https://github.com/Rakshan-kaveri/ChatBinder/raw/main/download/ChatBinder.zip)** · [How to install](#install-in-chrome-about-2-minutes)
 
 | Works on | Where the button is |
 |---|---|
@@ -23,25 +23,25 @@ One browser extension that saves your **ChatGPT** and **Google Gemini** conversa
 
 ## Install in Chrome (about 2 minutes)
 
-ChatSaver isn't on the Chrome Web Store yet, so you add it yourself. It's free, and you don't need to build anything.
+ChatBinder isn't on the Chrome Web Store yet, so you add it yourself. It's free, and you don't need to build anything.
 
-### ⬇️ [Download ChatSaver.zip](https://github.com/Rakshan-kaveri/ChatSaver/raw/main/download/ChatSaver.zip)
+### ⬇️ [Download ChatBinder.zip](https://github.com/Rakshan-kaveri/ChatBinder/raw/main/download/ChatBinder.zip)
 
-**1. Unzip the file.** Right-click **ChatSaver.zip** and choose **Extract All…** (Windows), or double-click it (Mac). You get a folder called **ChatSaver**. Keep it somewhere you won't delete by accident, such as `Documents`, because Chrome loads the extension from this folder every time it starts.
+**1. Unzip the file.** Right-click **ChatBinder.zip** and choose **Extract All…** (Windows), or double-click it (Mac). You get a folder called **ChatBinder**. Keep it somewhere you won't delete by accident, such as `Documents`, because Chrome loads the extension from this folder every time it starts.
 
 **2. Open the extensions page.** Type `chrome://extensions` in the address bar and press Enter. Then turn on **Developer mode** in the top-right corner.
 
 ![Turn on Developer mode](docs/install/install-1-developer-mode.png)
 
-**3. Click Load unpacked** and select the **ChatSaver** folder from step 1. Pick the folder that has `manifest.json` directly inside it.
+**3. Click Load unpacked** and select the **ChatBinder** folder from step 1. Pick the folder that has `manifest.json` directly inside it.
 
 ![Click Load unpacked](docs/install/install-2-load-unpacked.png)
 
-**4. Done.** ChatSaver now appears in your extensions list.
+**4. Done.** ChatBinder now appears in your extensions list.
 
-![ChatSaver installed](docs/install/install-3-installed.png)
+![ChatBinder installed](docs/install/install-3-installed.png)
 
-Optionally, pin it to the toolbar: click the puzzle-piece icon 🧩 next to the address bar, then the pin 📌 next to ChatSaver.
+Optionally, pin it to the toolbar: click the puzzle-piece icon 🧩 next to the address bar, then the pin 📌 next to ChatBinder.
 
 **5. Use it.** Open a chat on [chatgpt.com](https://chatgpt.com) or [gemini.google.com](https://gemini.google.com), or reload the tab if it was already open. Click **Export** in the top bar (next to **Share** in ChatGPT).
 
@@ -53,9 +53,9 @@ The same steps work in **Microsoft Edge** (`edge://extensions`; Developer mode i
 
 ### Updating to a new version
 
-1. Download the latest **ChatSaver.zip** from the link above.
-2. Unzip it and replace the contents of your old **ChatSaver** folder with the new files.
-3. On `chrome://extensions`, click the reload icon ↻ on the ChatSaver card, then reload your ChatGPT tab.
+1. Download the latest **ChatBinder.zip** from the link above.
+2. Unzip it and replace the contents of your old **ChatBinder** folder with the new files.
+3. On `chrome://extensions`, click the reload icon ↻ on the ChatBinder card, then reload your ChatGPT tab.
 
 Your settings are kept.
 
@@ -64,9 +64,9 @@ Your settings are kept.
 | Problem | Fix |
 |---|---|
 | **"Manifest file is missing or unreadable"** | You selected the wrong folder. Choose the folder that contains `manifest.json` directly, not a folder one level above it. |
-| **No Export button** | Reload the ChatGPT or Gemini tab after installing. Also check that ChatSaver is switched on in `chrome://extensions`. |
-| **The extension disappeared** | The **ChatSaver** folder was moved or deleted. Put it back, or load it again from its new location. |
-| **Chrome warns about developer mode extensions** | This is normal for extensions added with Load unpacked. Keep developer mode on, or ChatSaver gets switched off. |
+| **No Export button** | Reload the ChatGPT or Gemini tab after installing. Also check that ChatBinder is switched on in `chrome://extensions`. |
+| **The extension disappeared** | The **ChatBinder** folder was moved or deleted. Put it back, or load it again from its new location. |
+| **Chrome warns about developer mode extensions** | This is normal for extensions added with Load unpacked. Keep developer mode on, or ChatBinder gets switched off. |
 | **PDF opens a print window** | That's expected. Set **Destination** to **Save as PDF** and click **Save**. Chrome remembers the choice. |
 
 For developers: you can also `git clone` this repo and load the **`extension`** folder directly. The built ChatGPT files in `extension/dist` are committed, and the Gemini part (`extension/gemini`) needs no build.
@@ -100,7 +100,7 @@ Open them from ⚙ in the panel or **Export → Export settings**. Each site kee
 
 ## Privacy
 
-ChatSaver collects no data. Everything runs in your browser. See [PRIVACY.md](PRIVACY.md).
+ChatBinder collects no data. Everything runs in your browser. See [PRIVACY.md](PRIVACY.md).
 
 ## Build from source
 
@@ -109,7 +109,7 @@ pnpm install
 pnpm build:extension   # ChatGPT part -> extension/dist
 pnpm test              # ChatGPT unit tests (vitest)
 pnpm test:gemini       # Gemini checks (jsdom, Gemini-shaped page)
-pnpm zip               # packs extension/ into ChatSaver.zip for the stores
+pnpm zip               # packs extension/ into ChatBinder.zip for the stores
 ```
 
 ### Project layout
@@ -133,4 +133,4 @@ The ChatGPT part is built on **[pionxzh/chatgpt-exporter](https://github.com/pio
 
 MIT License. See [LICENSE](LICENSE).
 
-ChatSaver is an independent project, not affiliated with, endorsed by or sponsored by OpenAI or Google. ChatGPT is a trademark of OpenAI; Gemini is a trademark of Google LLC.
+ChatBinder is an independent project, not affiliated with, endorsed by or sponsored by OpenAI or Google. ChatGPT is a trademark of OpenAI; Gemini is a trademark of Google LLC.

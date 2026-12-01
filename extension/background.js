@@ -1,4 +1,4 @@
-// ChatSaver background service worker, shared by both sites.
+// ChatBinder background service worker, shared by both sites.
 //
 // ChatGPT (messages "ce-*"): holds PDF jobs until print.html picks them up.
 // Gemini  (messages "gcs-*"): holds PDF/PNG jobs for gemini/print.html, and

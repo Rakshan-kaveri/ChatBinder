@@ -1,19 +1,19 @@
-# ChatSaver Privacy Policy
+# ChatBinder Privacy Policy
 
 _Last updated: 1 December 2026 (version 2.0.0)_
 
-ChatSaver is a browser extension that saves your ChatGPT and Google Gemini conversations as PDF, Markdown, HTML, Text, JSON or PNG files. This policy explains what the extension does with your data.
+ChatBinder is a browser extension that saves your ChatGPT and Google Gemini conversations as PDF, Markdown, HTML, Text, JSON or PNG files. This policy explains what the extension does with your data.
 
 ## The short version
 
-ChatSaver does **not** collect, sell or send your data to anyone. Everything happens inside your own browser, and only when you click Export.
+ChatBinder does **not** collect, sell or send your data to anyone. Everything happens inside your own browser, and only when you click Export.
 
 ## What the extension accesses, and why
 
-- **The ChatGPT conversation you have open** (on `chatgpt.com` or `chat.openai.com`). When you export, ChatSaver reads that conversation from ChatGPT's own website, using your existing signed-in session, so it can build the file you asked for. This includes the text and images in that conversation.
-- **The Gemini conversation you have open** (on `gemini.google.com`). When you export, ChatSaver reads the chat from the Gemini page you are viewing, including its text and images.
-- **Images from your Gemini chat on Google's image servers** (`*.googleusercontent.com`). Uploaded and generated Gemini images are served from there. ChatSaver downloads only the images in the chat you are exporting, so it can put them inside the file. To do that it reads where Google redirects those image links (read-only; nothing is blocked, changed or recorded beyond the current browser session).
-- **Nothing else.** ChatSaver only runs on the sites listed above. It does not read other websites, your browsing history, passwords or other tabs.
+- **The ChatGPT conversation you have open** (on `chatgpt.com` or `chat.openai.com`). When you export, ChatBinder reads that conversation from ChatGPT's own website, using your existing signed-in session, so it can build the file you asked for. This includes the text and images in that conversation.
+- **The Gemini conversation you have open** (on `gemini.google.com`). When you export, ChatBinder reads the chat from the Gemini page you are viewing, including its text and images.
+- **Images from your Gemini chat on Google's image servers** (`*.googleusercontent.com`). Uploaded and generated Gemini images are served from there. ChatBinder downloads only the images in the chat you are exporting, so it can put them inside the file. To do that it reads where Google redirects those image links (read-only; nothing is blocked, changed or recorded beyond the current browser session).
+- **Nothing else.** ChatBinder only runs on the sites listed above. It does not read other websites, your browsing history, passwords or other tabs.
 
 In Chrome Web Store terms, the extension handles **website content** and **personal communications** (your chats), but only on your device, only for the export you ask for.
 
@@ -28,7 +28,7 @@ All of this stays on your device. You can clear it by clearing site data for cha
 
 ## What is sent over the network
 
-ChatSaver only talks to the services you are already using: ChatGPT's servers (to read the conversation you are exporting and its images) and Google's image servers (for Gemini images). It has **no** servers of its own and uses **no** analytics, tracking, advertising or third-party services. No remote code is loaded.
+ChatBinder only talks to the services you are already using: ChatGPT's servers (to read the conversation you are exporting and its images) and Google's image servers (for Gemini images). It has **no** servers of its own and uses **no** analytics, tracking, advertising or third-party services. No remote code is loaded.
 
 ## Sharing and use
 
@@ -38,7 +38,7 @@ ChatSaver only talks to the services you are already using: ChatGPT's servers (t
 
 ## Children
 
-ChatSaver is not directed at children and does not knowingly collect information from anyone.
+ChatBinder is not directed at children and does not knowingly collect information from anyone.
 
 ## Changes
 
@@ -46,6 +46,6 @@ If this policy changes, the updated version will be published at this page with 
 
 ## Contact
 
-Questions or concerns: open an issue at <https://github.com/Rakshan-kaveri/ChatSaver/issues>.
+Questions or concerns: open an issue at <https://github.com/Rakshan-kaveri/ChatBinder/issues>.
 
-_ChatSaver is an independent open-source project. It is not affiliated with, endorsed by or sponsored by OpenAI or Google. ChatGPT is a trademark of OpenAI. Gemini is a trademark of Google LLC._
+_ChatBinder is an independent open-source project. It is not affiliated with, endorsed by or sponsored by OpenAI or Google. ChatGPT is a trademark of OpenAI. Gemini is a trademark of Google LLC._

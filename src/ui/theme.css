@@ -25,7 +25,7 @@ html {
     --ce-track: rgb(229 231 235);
     --ce-list-header-surface: #f9fafb;
 
-    /* ChatSaver: header button, popover menu and side panel. */
+    /* ChatBinder: header button, popover menu and side panel. */
     --ce-panel-surface: var(--bg-primary, var(--main-surface-primary, #ffffff));
     --ce-pop-surface: var(--bg-elevated-secondary, #ffffff);
     --ce-pop-shadow: 0 8px 28px rgb(0 0 0 / 12%), 0 0 0 1px rgb(0 0 0 / 6%);

@@ -4,7 +4,7 @@ Copy each field into Partner Center. The name and short description come from `e
 
 ## Extension name (from manifest)
 
-ChatSaver - ChatGPT to PDF, Markdown & more
+ChatBinder - Save AI Chats as PDF & Markdown
 
 ## Short description (from manifest)
 
@@ -17,7 +17,7 @@ Productivity
 ## Description (250–10,000 characters)
 
 ```
-ChatSaver saves your ChatGPT conversations as clean, good-looking PDF files, and also as Markdown, HTML, plain text or JSON. It is free, has no usage limits, and works entirely inside your browser.
+ChatBinder saves your ChatGPT conversations as clean, good-looking PDF files, and also as Markdown, HTML, plain text or JSON. It is free, has no usage limits, and works entirely inside your browser.
 
 HOW IT WORKS
 • An Export button appears next to Share at the top of every ChatGPT conversation.
@@ -47,9 +47,9 @@ OTHER FORMATS
 PRIVATE BY DESIGN
 • No account, no sign-up, no ads, no tracking, no analytics.
 • Nothing is sent to any server except ChatGPT itself. Your chats never leave your browser.
-• Open source under the MIT license: https://github.com/Rakshan-kaveri/ChatSaver
+• Open source under the MIT license: https://github.com/Rakshan-kaveri/ChatBinder
 
-Built on the open-source ChatGPT Exporter by pionxzh (MIT). ChatSaver is an independent project and is not affiliated with, endorsed by or sponsored by OpenAI. ChatGPT is a trademark of OpenAI.
+Built on the open-source ChatGPT Exporter by pionxzh (MIT). ChatBinder is an independent project and is not affiliated with, endorsed by or sponsored by OpenAI. ChatGPT is a trademark of OpenAI.
 ```
 
 ## Search terms (max 7 terms, 21 words total)
@@ -66,18 +66,18 @@ AI chat backup
 
 ## Website
 
-https://github.com/Rakshan-kaveri/ChatSaver
+https://github.com/Rakshan-kaveri/ChatBinder
 
 ## Support contact
 
-https://github.com/Rakshan-kaveri/ChatSaver/issues
+https://github.com/Rakshan-kaveri/ChatBinder/issues
 
 ## Privacy page
 
 **Single purpose description**
 
 ```
-ChatSaver exports the ChatGPT conversation the user has open to a file (PDF, Markdown, HTML, text or JSON), letting the user choose which messages, prompts, replies and images are included.
+ChatBinder exports the ChatGPT conversation the user has open to a file (PDF, Markdown, HTML, text or JSON), letting the user choose which messages, prompts, replies and images are included.
 ```
 
 **Permissions**: the manifest requests no API permissions (`"permissions": []`). The only site access comes from content scripts limited to `https://chatgpt.com/*` and `https://chat.openai.com/*`. If Partner Center asks for a justification for that host access:
@@ -92,12 +92,12 @@ The content scripts run only on chatgpt.com and chat.openai.com. They add the Ex
 
 **Privacy policy URL**
 
-https://github.com/Rakshan-kaveri/ChatSaver/blob/main/PRIVACY.md
+https://github.com/Rakshan-kaveri/ChatBinder/blob/main/PRIVACY.md
 
 ## Notes for certification
 
 ```
-ChatSaver only runs on https://chatgpt.com. A free ChatGPT account is enough to test it; there are no paid or locked features in the extension.
+ChatBinder only runs on https://chatgpt.com. A free ChatGPT account is enough to test it; there are no paid or locked features in the extension.
 
 Steps:
 1. Sign in at https://chatgpt.com and open any conversation (or send one message, e.g. "Explain binary search in C").

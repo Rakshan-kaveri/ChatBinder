@@ -29,7 +29,7 @@ const MESSAGE_UNIT_SELECTOR = '[data-chatgpt-conversation-selection-target] [dat
 // use the last one.
 const RAIL_MENU_BUTTON_SELECTOR = '[data-app-navigation-rail] button[aria-haspopup="menu"]'
 
-// ChatSaver header button, next to Share. Added 2026-11-29.
+// ChatBinder header button, next to Share. Added 2026-11-29.
 const SHARE_BUTTON_SELECTOR = '[data-testid="share-chat-button"]'
 // Added 2026-11-29. Right-hand actions of the conversation header.
 const HEADER_ACTIONS_SELECTOR = '#conversation-header-actions'

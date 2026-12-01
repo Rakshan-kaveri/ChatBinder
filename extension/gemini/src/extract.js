@@ -450,14 +450,14 @@
     for (const [name, run] of attempts) {
       try {
         data = await run()
-        if (data) { console.debug(`[ChatSaver] image captured via ${name}`); break }
+        if (data) { console.debug(`[ChatBinder] image captured via ${name}`); break }
       }
-      catch (e) { console.debug(`[ChatSaver] image ${name} failed:`, e?.message || e) }
+      catch (e) { console.debug(`[ChatBinder] image ${name} failed:`, e?.message || e) }
     }
     if (data) GCS.imageStats.ok++
     else {
       GCS.imageStats.failed++
-      console.warn('[ChatSaver] could not capture image', src.slice(0, 80))
+      console.warn('[ChatBinder] could not capture image', src.slice(0, 80))
     }
     imageCache.set(src, data)
     return data

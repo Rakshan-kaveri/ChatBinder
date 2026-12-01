@@ -96,7 +96,7 @@
       id: 'gcs-topbar-btn',
       class: 'gcs gcs-trigger gcs-top-btn',
       'aria-label': 'Export chat',
-      title: 'Export chat (ChatSaver)',
+      title: 'Export chat (ChatBinder)',
       onclick: e => openMenu(e.currentTarget),
     }, icon(ICONS.download, 20), h('span', null, 'Export'))
     return btn

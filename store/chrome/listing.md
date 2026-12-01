@@ -4,11 +4,11 @@ Copy each field into the Chrome Web Store Developer Dashboard (https://chrome.go
 
 ## Package
 
-Upload `download/ChatSaver.zip` (manifest at the top level of the zip).
+Upload `download/ChatBinder.zip` (manifest at the top level of the zip).
 
 ## Store listing tab
 
-**Name (from manifest):** ChatSaver - Export ChatGPT & Gemini Chats to PDF
+**Name (from manifest):** ChatBinder - Save AI Chats as PDF & Markdown
 
 **Summary (from manifest, 132 max):** Save ChatGPT and Gemini chats as PDF, Markdown, HTML, Text or JSON. Pick the messages, prompts and images you want. Free.
 
@@ -19,7 +19,7 @@ Upload `download/ChatSaver.zip` (manifest at the top level of the zip).
 **Description**
 
 ```
-ChatSaver saves your ChatGPT and Google Gemini conversations as clean, good-looking PDF files, and also as Markdown, HTML, plain text, JSON or PNG. It is free, has no usage limits, and works entirely inside your browser.
+ChatBinder saves your ChatGPT and Google Gemini conversations as clean, good-looking PDF files, and also as Markdown, HTML, plain text, JSON or PNG. It is free, has no usage limits, and works entirely inside your browser.
 
 WORKS ON
 • ChatGPT (chatgpt.com): an Export button appears next to Share.
@@ -53,9 +53,9 @@ OTHER FORMATS
 PRIVATE BY DESIGN
 • No account, no sign-up, no ads, no tracking, no analytics.
 • Your chats are read only when you click Export, only to build the file on your computer. Nothing is sent to any server of ours.
-• Open source under the MIT license: https://github.com/Rakshan-kaveri/ChatSaver
+• Open source under the MIT license: https://github.com/Rakshan-kaveri/ChatBinder
 
-ChatSaver is an independent project and is not affiliated with, endorsed by or sponsored by OpenAI or Google. ChatGPT is a trademark of OpenAI. Gemini is a trademark of Google LLC.
+ChatBinder is an independent project and is not affiliated with, endorsed by or sponsored by OpenAI or Google. ChatGPT is a trademark of OpenAI. Gemini is a trademark of Google LLC.
 ```
 
 **Images**
@@ -67,15 +67,15 @@ ChatSaver is an independent project and is not affiliated with, endorsed by or s
 | Small promo tile | `tile-small-440x280.png` | 440 × 280 |
 | Marquee promo tile (optional) | `tile-large-1400x560.png` | 1400 × 560 |
 
-**Official URL:** none. **Homepage URL:** https://github.com/Rakshan-kaveri/ChatSaver
-**Support URL:** https://github.com/Rakshan-kaveri/ChatSaver/issues
+**Official URL:** none. **Homepage URL:** https://github.com/Rakshan-kaveri/ChatBinder
+**Support URL:** https://github.com/Rakshan-kaveri/ChatBinder/issues
 
 ## Privacy practices tab
 
 **Single purpose**
 
 ```
-ChatSaver exports the ChatGPT or Gemini conversation the user has open to a file (PDF, Markdown, HTML, text, JSON or PNG), letting the user choose which messages, prompts, replies and images are included.
+ChatBinder exports the ChatGPT or Gemini conversation the user has open to a file (PDF, Markdown, HTML, text, JSON or PNG), letting the user choose which messages, prompts, replies and images are included.
 ```
 
 **Permission justifications**
@@ -109,7 +109,7 @@ Leave all other categories unticked.
 - ☑ I do not use or transfer user data for purposes that are unrelated to my item's single purpose
 - ☑ I do not use or transfer user data to determine creditworthiness or for lending purposes
 
-**Privacy policy URL:** https://github.com/Rakshan-kaveri/ChatSaver/blob/main/PRIVACY.md
+**Privacy policy URL:** https://github.com/Rakshan-kaveri/ChatBinder/blob/main/PRIVACY.md
 
 ## Distribution tab
 
@@ -118,7 +118,7 @@ Visibility: **Public**. Regions: **All regions**. Pricing: **Free**.
 ## Test instructions (for the reviewer)
 
 ```
-ChatSaver has no account of its own. It works on chatgpt.com and gemini.google.com, so the reviewer needs to be signed in to ChatGPT (any free account) or Google Gemini (any Google account). There are no paid, hidden or locked features.
+ChatBinder has no account of its own. It works on chatgpt.com and gemini.google.com, so the reviewer needs to be signed in to ChatGPT (any free account) or Google Gemini (any Google account). There are no paid, hidden or locked features.
 
 ChatGPT:
 1. Open https://chatgpt.com and send a message, e.g. "Explain binary search in C".

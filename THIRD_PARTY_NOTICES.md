@@ -1,6 +1,6 @@
 # Third-party notices
 
-ChatSaver includes code from the following open-source projects. Their licenses allow use, modification and redistribution as long as these notices are kept.
+ChatBinder includes code from the following open-source projects. Their licenses allow use, modification and redistribution as long as these notices are kept.
 
 ## Original project
 
@@ -25,4 +25,4 @@ Each bundled file keeps its original license header where the library provides o
 
 ## Trademarks
 
-ChatGPT is a trademark of OpenAI. Gemini is a trademark of Google LLC. They are used only to describe which websites ChatSaver works with. ChatSaver is not affiliated with, endorsed by or sponsored by OpenAI or Google, and does not use their logos.
+ChatGPT is a trademark of OpenAI. Gemini is a trademark of Google LLC. They are used only to describe which websites ChatBinder works with. ChatBinder is not affiliated with, endorsed by or sponsored by OpenAI or Google, and does not use their logos.

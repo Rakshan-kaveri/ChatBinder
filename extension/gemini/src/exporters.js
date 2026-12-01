@@ -282,7 +282,7 @@
       throw new Error(`Unknown format: ${format}`)
     }
     catch (e) {
-      console.error('[ChatSaver for Gemini]', e)
+      console.error('[ChatBinder for Gemini]', e)
       toast?.error(e?.message || String(e))
     }
   }

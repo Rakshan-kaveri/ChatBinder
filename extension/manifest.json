@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "ChatSaver - Export ChatGPT & Gemini Chats to PDF",
-  "short_name": "ChatSaver",
-  "version": "2.0.0",
+  "name": "ChatBinder - Save AI Chats as PDF & Markdown",
+  "short_name": "ChatBinder",
+  "version": "2.1.0",
   "description": "Save ChatGPT and Gemini chats as PDF, Markdown, HTML, Text or JSON. Pick the messages, prompts and images you want. Free.",
-  "homepage_url": "https://github.com/Rakshan-kaveri/ChatSaver",
+  "homepage_url": "https://github.com/Rakshan-kaveri/ChatBinder",
   "minimum_chrome_version": "111",
   "icons": {
     "16": "icons/icon16.png",
