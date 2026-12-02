@@ -89,7 +89,7 @@
   async function main() {
     const job = await getJob()
     if (!job) {
-      setStatus('This export has expired. Go back to Gemini and export again.')
+      setStatus('This export has expired. Go back to the chat and export again.')
       return
     }
     mount(job)

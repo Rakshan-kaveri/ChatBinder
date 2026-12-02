@@ -1,7 +1,8 @@
 // Export pipeline: gather the chosen turns, resolve images, then write
-// PDF / PNG (via the print page), Markdown, HTML, Text or JSON.
+// PDF / PNG (via the print page), Word, Markdown, HTML, Text or JSON.
 (() => {
   const GCS = globalThis.GCS
+  const SITE = GCS.site || { id: 'gemini', name: 'Gemini' }
 
   /**
    * Picks what goes into the export.
@@ -110,13 +111,13 @@
     const s = GCS.settings
     const out = []
     if (s.exportMetadata) {
-      out.push('---', `title: ${JSON.stringify(meta.title)}`, `source: ${meta.url}`, `model: ${JSON.stringify(meta.model || 'Gemini')}`, `exported: ${meta.exportedAt.toISOString()}`, '---', '')
+      out.push('---', `title: ${JSON.stringify(meta.title)}`, `source: ${meta.url}`, `model: ${JSON.stringify(meta.model || SITE.name)}`, `exported: ${meta.exportedAt.toISOString()}`, '---', '')
     }
     out.push(`# ${meta.title}`, '')
     const bits = []
     if (s.showDate) bits.push(meta.exportedAt.toLocaleString())
     if (s.showModel && meta.model) bits.push(meta.model)
-    if (s.showLink) bits.push(`[Open in Gemini](${meta.url})`)
+    if (s.showLink) bits.push(`[Open in ${SITE.name}](${meta.url})`)
     if (bits.length) out.push(`_${bits.join(' · ')}_`, '')
     let n = 0
     for (const it of items) {
@@ -130,7 +131,7 @@
         if (it.prompt.text) out.push(it.prompt.text.split('\n').join('  \n'), '')
       }
       if (it.reply) {
-        out.push(s.promptHeadings ? `**${s.assistantLabel || 'Gemini'}:**` : `## ${s.assistantLabel || 'Gemini'}`, '')
+        out.push(s.promptHeadings ? `**${s.assistantLabel || SITE.name}:**` : `## ${s.assistantLabel || SITE.name}`, '')
         if (it.reply.thoughts) {
           out.push('<details>', '<summary>Show thinking</summary>', '', GCS.toMarkdown(it.reply.thoughts), '', '</details>', '')
         }
@@ -157,7 +158,7 @@
         out.push('')
       }
       if (it.reply) {
-        out.push(`${s.assistantLabel || 'Gemini'}:`)
+        out.push(`${s.assistantLabel || SITE.name}:`)
         if (it.reply.thoughts) out.push('[Thinking]', GCS.toText(it.reply.thoughts), '[/Thinking]', '')
         out.push(GCS.toText(it.reply.content))
         if (it.reply.sources.length) out.push('', 'Sources:', ...it.reply.sources.map((src, i) => `${i + 1}. ${src.title}${src.url ? ` (${src.url})` : ''}`))
@@ -193,7 +194,7 @@
       url: meta.url,
       model: meta.model || undefined,
       exported_at: meta.exportedAt.toISOString(),
-      source: 'gemini.google.com',
+      source: location.hostname,
       messages,
     }, null, 2)
   }
@@ -211,7 +212,7 @@
   }
 
   /**
-   * format: pdf | png | markdown | html | text | json | copy
+   * format: pdf | png | docx | markdown | html | text | json | copy
    * opts.selection: Map from the side panel (undefined = whole chat)
    */
   GCS.runExport = async (format, opts = {}) => {
@@ -225,7 +226,7 @@
       if (!opts.selection) {
         await GCS.loadAllTurns(n => toast?.update(`Loading earlier messages… (${n})`))
       }
-      const turns = opts.turns || GCS.extractTurns()
+      const turns = opts.turns || await GCS.extractTurnsAsync()
       if (!turns.length) throw new Error('Open a chat with at least one message first.')
       const plan = GCS.planFromTurns(turns, opts.selection)
       if (!plan.length) throw new Error('Nothing selected. Tick a message or turn on Prompts/Replies.')
@@ -240,6 +241,15 @@
         const html = GCS.buildDocument(docItems(items), meta, format)
         await sendToPrintPage(html, base, format)
         toast?.done(format === 'pdf' ? 'PDF opened in a new tab' : 'Rendering screenshot…')
+        return
+      }
+      if (format === 'docx') {
+        if (!globalThis.CBDocx) throw new Error('Word export is not loaded. Reload the page and try again.')
+        toast?.update('Building Word file…')
+        const { items } = await materialize(plan, s.includeImages ? 'embed' : 'omit', progress)
+        const blob = await globalThis.CBDocx.exportChat(items, meta, s, SITE.name, JSZip)
+        GCS.download(blob, `${base}.docx`)
+        toast?.done('Word file downloaded')
         return
       }
       if (format === 'html') {
@@ -282,7 +292,7 @@
       throw new Error(`Unknown format: ${format}`)
     }
     catch (e) {
-      console.error('[ChatBinder for Gemini]', e)
+      console.error(`[ChatBinder for ${SITE.name}]`, e)
       toast?.error(e?.message || String(e))
     }
   }

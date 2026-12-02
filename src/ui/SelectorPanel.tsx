@@ -5,6 +5,7 @@ import { exportToHtml } from '../exporter/html'
 import { exportToJson } from '../exporter/json'
 import { exportToMarkdown } from '../exporter/markdown'
 import { exportToPdf } from '../exporter/pdf'
+import { exportToDocx } from '../exporter/docx'
 import { exportToText } from '../exporter/text'
 import i18n from '../i18n'
 import { checkIfConversationStarted, getChatIdFromUrl } from '../page'
@@ -19,13 +20,14 @@ import { SettingDialog } from './SettingDialog'
 import { Toggle } from './Toggle'
 import './SelectorPanel.css'
 
-type Format = 'pdf' | 'markdown' | 'html' | 'text' | 'json'
+type Format = 'pdf' | 'docx' | 'markdown' | 'html' | 'text' | 'json'
 const KEY_LAST_FORMAT = 'exporter:selector_format'
 const KEY_DOCK = 'exporter:selector_dock'
 const KEY_AUTO_SCAN = 'exporter:selector_auto_scan'
 
 const FORMATS: Array<{ value: Format, label: string, hint: string }> = [
     { value: 'pdf', label: 'PDF', hint: 'Print-ready PDF with images' },
+    { value: 'docx', label: 'Word', hint: 'Microsoft Word document (.docx)' },
     { value: 'markdown', label: 'Markdown', hint: 'Markdown file' },
     { value: 'html', label: 'HTML', hint: 'Web page' },
     { value: 'text', label: 'Text', hint: 'Copy as plain text' },
@@ -328,6 +330,7 @@ function PanelInner() {
             const ok = await withSelection(chatId, filterFromMap(map), async () => {
                 switch (format) {
                     case 'pdf': return exportToPdf(fileNameFormat, setBusy)
+                    case 'docx': return exportToDocx(fileNameFormat, setBusy)
                     case 'markdown': return exportToMarkdown(fileNameFormat, metaList)
                     case 'html': return exportToHtml(fileNameFormat, metaList)
                     case 'text': return exportToText()

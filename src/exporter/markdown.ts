@@ -222,7 +222,7 @@ function getPromptText(content: ConversationNodeMessage['content']): string {
 /**
  * Transform foot notes in assistant's message
  */
-function transformFootNotes(
+export function transformFootNotes(
     input: string,
     metadata: ConversationNodeMessage['metadata'],
 ) {
@@ -254,7 +254,7 @@ function transformFootNotes(
 /**
  * Convert the content based on the type of message
  */
-function transformContent(
+export function transformContent(
     content: ConversationNodeMessage['content'],
     metadata: ConversationNodeMessage['metadata'],
     postProcess: (input: string) => string,

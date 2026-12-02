@@ -1,5 +1,21 @@
 # Changelog
 
+## ChatBinder 2.2.0 (2026-12-02)
+
+Tested by hand on chatgpt.com, claude.ai, gemini.google.com and chat.deepseek.com before release.
+
+### Features
+
+* **Claude and DeepSeek support.** The same Export button, menu, message picker and settings as Gemini, on claude.ai (next to Share) and chat.deepseek.com (top right). Each site keeps its own settings. DeepSeek's virtual message list is scrolled through so long chats export in full.
+* **Word (.docx) export** on all four sites, from the menu, the message picker and the toolbar popup. A real Office Open XML file that opens in Microsoft Word and LibreOffice, with the same messages, order, labels and page settings (size, margins, font, contents, page breaks, page numbers) as the PDF. Code stays in a monospace box with indentation and line breaks; headings, lists, task lists, links, tables, quotes, footnotes and images are kept.
+* **Download code blocks as source files.** On ChatGPT and Claude, each code block in a reply gets a "Download .java / .py / .c …" button beside its Copy button. It saves that block exactly as written (labels, line numbers and button text left out), names Java files after the public class (HelloWorld.java), uses file names the reply gives (server.js), defaults to main.c / script.py / … with -2, -3 for repeats in one reply, and falls back to .txt when the language is unclear. Buttons wait until a streaming reply finishes. Gemini and DeepSeek keep their own download buttons.
+
+### Bug Fixes
+
+* follow ChatGPT's December 2026 code block layout, including runnable blocks shown in an editor
+* message picker: lay out the format buttons in two rows so labels like "Markdown" fit
+* build: escape Unicode noncharacters in the bundled scripts, which made Chrome refuse to load them
+
 ## [2.40.0](https://github.com/pionxzh/chatgpt-exporter/compare/userscript-v2.39.0...userscript-v2.40.0) (2026-11-28)
 
 

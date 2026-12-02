@@ -1,8 +1,9 @@
-// Shared helpers and settings for the content scripts (isolated world).
-// Gemini enforces Trusted Types, so nothing here parses HTML strings:
+// Shared helpers and settings for the content scripts (isolated world) on
+// Gemini, Claude and DeepSeek. Gemini enforces Trusted Types, so nothing here parses HTML strings:
 // every element is built with DOM APIs.
 (() => {
   const GCS = (globalThis.GCS = globalThis.GCS || {})
+  const SITE = GCS.site || { id: 'gemini', name: 'Gemini', settingsKey: 'settings' }
 
   GCS.defaults = {
     // General
@@ -31,7 +32,7 @@
     showModel: false,
     showRoleLabels: true,
     userLabel: 'You',
-    assistantLabel: 'Gemini',
+    assistantLabel: SITE.name,
     removeIcons: false,
     removePageNumber: false,
     showFloatingButton: true,
@@ -44,25 +45,30 @@
   GCS.on = (name, fn) => ((listeners[name] = listeners[name] || []).push(fn))
   GCS.emit = (name, data) => (listeners[name] || []).forEach((fn) => { try { fn(data) } catch (e) { console.error(e) } })
 
-  GCS.settingsReady = chrome.storage.sync.get('settings').then((r) => {
-    const saved = r.settings || {}
+  // Each site keeps its own settings. Gemini's stay under the original key.
+  const KEY = SITE.settingsKey
+  const store = value => chrome.storage.sync.set({ [KEY]: value }).catch(() => {})
+
+  GCS.settingsReady = chrome.storage.sync.get(KEY).then((r) => {
+    const stored = r[KEY]
+    const saved = stored || {}
     // v2.1: the date / model / link line under the PDF title is off by
     // default. Switch it off once for settings saved before that.
-    if (r.settings && !saved.headerV2) Object.assign(saved, { showDate: false, showLink: false, showModel: false })
+    if (stored && !saved.headerV2) Object.assign(saved, { showDate: false, showLink: false, showModel: false })
     saved.headerV2 = true
     Object.assign(GCS.settings, saved, { include: { ...GCS.defaults.include, ...(saved.include || {}) } })
-    if (r.settings) chrome.storage.sync.set({ settings: GCS.settings }).catch(() => {})
+    if (stored) store(GCS.settings)
   }).catch(() => {})
 
   GCS.saveSettings = (patch) => {
     Object.assign(GCS.settings, patch)
-    chrome.storage.sync.set({ settings: GCS.settings }).catch(() => {})
+    store(GCS.settings)
     GCS.emit('settings', GCS.settings)
   }
 
   GCS.resetSettings = () => {
     GCS.settings = structuredClone(GCS.defaults)
-    chrome.storage.sync.set({ settings: GCS.settings }).catch(() => {})
+    store(GCS.settings)
     GCS.emit('settings', GCS.settings)
   }
 
@@ -114,6 +120,7 @@
     download: 'M480-337q-8 0-15-2.5t-13-8.5L308-492q-12-12-11.5-28t11.5-28q12-12 28.5-12.5T365-549l75 75v-286q0-17 11.5-28.5T480-800q17 0 28.5 11.5T520-760v286l75-75q12-12 28.5-11.5T652-548q11 12 11.5 28T652-492L508-348q-6 6-13 8.5t-15 2.5ZM240-160q-33 0-56.5-23.5T160-240v-80q0-17 11.5-28.5T200-360q17 0 28.5 11.5T240-320v80h480v-80q0-17 11.5-28.5T760-360q17 0 28.5 11.5T800-320v80q0 33-23.5 56.5T720-160H240Z',
     checklist: 'M222-255 140-337q-11-11-11-28t11-28q11-11 28-11t28 11l54 54 141-141q11-11 28-11t28 11q11 11 11 28t-11 28L278-255q-12 12-28 12t-28-12Zm0-320-82-82q-11-11-11-28t11-28q11-11 28-11t28 11l54 54 141-141q11-11 28-11t28 11q11 11 11 28t-11 28L278-575q-12 12-28 12t-28-12Zm338 335q-17 0-28.5-11.5T520-280q0-17 11.5-28.5T560-320h240q17 0 28.5 11.5T840-280q0 17-11.5 28.5T800-240H560Zm0-320q-17 0-28.5-11.5T520-600q0-17 11.5-28.5T560-640h240q17 0 28.5 11.5T840-600q0 17-11.5 28.5T800-560H560Z',
     pdf: 'M360-460h40v-80h40q17 0 28.5-11.5T480-580v-40q0-17-11.5-28.5T440-660h-80v200Zm40-120v-40h40v40h-40Zm120 120h80q17 0 28.5-11.5T640-500v-120q0-17-11.5-28.5T600-660h-80v200Zm40-40v-120h40v120h-40Zm120 40h40v-80h40v-40h-40v-40h40v-40h-80v200ZM320-240q-33 0-56.5-23.5T240-320v-480q0-33 23.5-56.5T320-880h480q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H320Zm0-80h480v-480H320v480ZM160-80q-33 0-56.5-23.5T80-160v-520q0-17 11.5-28.5T120-720q17 0 28.5 11.5T160-680v520h520q17 0 28.5 11.5T720-120q0 17-11.5 28.5T680-80H160Zm160-720v480-480Z',
+    word: 'M320-240h320v-80H320v80Zm0-160h320v-80H320v80ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h320l240 240v480q0 33-23.5 56.5T720-80H240Zm280-520v-200H240v640h480v-440H520ZM240-800v200-200 640-640Z',
     markdown: 'm640-360 120-120-42-43-48 48v-125h-60v125l-48-48-42 43 120 120ZM160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm0-80h640v-480H160v480Zm0 0v-480 480Zm60-120h60v-180h40v120h60v-120h40v180h60v-200q0-17-11.5-28.5T440-600H260q-17 0-28.5 11.5T220-560v200Z',
     code: 'm193-479 155 155q11 11 11 28t-11 28q-11 11-28 11t-28-11L108-452q-6-6-8.5-13T97-480q0-8 2.5-15t8.5-13l184-184q12-12 28.5-12t28.5 12q12 12 12 28.5T349-635L193-479Zm574-2L612-636q-11-11-11-28t11-28q11-11 28-11t28 11l184 184q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L668-268q-12 12-28 11.5T612-269q-12-12-12-28.5t12-28.5l155-155Z',
     json: 'M560-160v-80h120q17 0 28.5-11.5T720-280v-80q0-38 22-69t58-44v-14q-36-13-58-44t-22-69v-80q0-17-11.5-28.5T680-720H560v-80h120q50 0 85 35t35 85v80q0 17 11.5 28.5T840-560h40v160h-40q-17 0-28.5 11.5T800-360v80q0 50-35 85t-85 35H560Zm-280 0q-50 0-85-35t-35-85v-80q0-17-11.5-28.5T120-400H80v-160h40q17 0 28.5-11.5T160-600v-80q0-50 35-85t85-35h120v80H280q-17 0-28.5 11.5T240-680v80q0 38-22 69t-58 44v14q36 13 58 44t22 69v80q0 17 11.5 28.5T280-240h120v80H280Z',
@@ -144,11 +151,11 @@
       time: GCS.formatTime(now),
       timestamp: String(now.getTime()),
       chat_id: meta.chatId || 'chat',
-      model: meta.model || 'Gemini',
+      model: meta.model || SITE.name,
     }
     const raw = (GCS.settings.fileNameFormat || '{title}').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m))
     const clean = raw.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 150)
-    return clean || 'Gemini chat'
+    return clean || `${SITE.name} chat`
   }
 
   GCS.download = (blob, name) => {

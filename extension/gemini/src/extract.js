@@ -115,7 +115,14 @@
     'source-inline-chip', 'sup.superscript', 'message-actions', 'copy-button', 'download-generated-image-button',
     'share-button', '.hide-from-message-actions', '.table-footer', 'svg', 'style', 'script', 'template', '[role="tooltip"]',
     '.overlay-buttons', '.image-actions', 'mat-menu', 'gem-popover', 'freemium-rag-disclaimer', '.export-sheets-button-container',
+    // ChatBinder's own code-download buttons
+    '.cb-code-dl', '.cb-code-bar',
   ].join(',')
+
+  // Site scripts (sites/*.js) can handle their own widgets first, e.g. a code
+  // block with a header, and add selectors of things to leave out.
+  GCS.sanitizeHooks = GCS.sanitizeHooks || []
+  GCS.extraRemove = GCS.extraRemove || ''
 
   function isBlockNode(n) {
     return n.nodeType === 1 && (BLOCK.has(n.tagName.toLowerCase()) || n.classList.contains('ce-math-block') || n.classList.contains('ce-gallery'))
@@ -184,6 +191,11 @@
     const el = node
     const tag = el.tagName.toLowerCase()
 
+    for (const hook of GCS.sanitizeHooks) {
+      const handled = hook(el, ctx)
+      if (handled) return handled
+    }
+
     if (el.matches('.math-inline, .math-block, [data-math], .katex-display, .katex')) {
       const tex = mathTex(el)
       if (tex) {
@@ -222,7 +234,7 @@
       return [img]
     }
 
-    if (el.matches(REMOVE)) return []
+    if (el.matches(REMOVE) || (GCS.extraRemove && el.matches(GCS.extraRemove))) return []
     if (el.hidden || el.getAttribute('aria-hidden') === 'true') return []
 
     const kids = Array.from(el.childNodes).flatMap(c => sanitize(c, ctx))
@@ -257,6 +269,9 @@
     }
     return kids
   }
+
+  GCS.makePre = makePre
+  GCS.sanitizeNode = (node, ctx) => sanitize(node, ctx)
 
   function cleanTree(root, images) {
     const out = document.createElement('div')
@@ -324,9 +339,33 @@
     return turn
   }
 
+  GCS.cleanTree = cleanTree
+
+  /** Turns for export. Site scripts can collect from a virtual list here. */
+  GCS.extractTurnsAsync = async () => GCS.extractTurns()
+
   GCS.extractTurns = () => Array.from(document.querySelectorAll(SEL.turn))
     .map((el, i) => extractTurn(el, i))
     .filter(t => t.prompt || t.reply)
+
+  /** Changes when a turn is added, a reply finishes or the chat changes (for auto-scan). */
+  GCS.signature = () => {
+    const turns = document.querySelectorAll(SEL.turn)
+    const last = turns[turns.length - 1]
+    const pending = last?.querySelector('.response-footer') && !last.querySelector('.response-footer.complete')
+    return `${location.pathname}|${turns.length}|${pending ? 'p' : 'c'}`
+  }
+
+  /** Where the Export button goes in the site's top bar: { parent, before } or null. */
+  GCS.topBarSlot = () => {
+    const slot = document.querySelector('top-bar-actions .right-section')
+    if (!slot || slot.offsetParent === null) return null
+    const actions = slot.querySelector('conversation-actions-icon')
+    if (actions?.parentElement) return { parent: actions.parentElement, before: actions }
+    return { parent: slot, before: slot.firstChild }
+  }
+
+  GCS.isDark = () => document.body.classList.contains('dark-theme')
 
   // ---------- images ----------
 

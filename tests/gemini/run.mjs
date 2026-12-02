@@ -8,13 +8,17 @@ const dom = new JSDOM(readFileSync(new URL('fixture.html', import.meta.url), 'ut
 const w = dom.window
 w.structuredClone = structuredClone
 w.Blob = Blob
+// JSZip schedules work with setImmediate when it exists; jsdom has none
+w.setImmediate = setImmediate
 w.Element.prototype.scrollIntoView = () => {}
 w.chrome = { storage: { sync: { get: async () => ({}), set: async () => {} } }, runtime: { sendMessage: async () => null, onMessage: { addListener() {} } } }
 const downloads = []
-for (const f of ['core', 'extract', 'convert', 'exporters']) w.eval(readFileSync(new URL(`src/${f}.js`, root), 'utf8'))
+w.eval(readFileSync(new URL('vendor/jszip.min.js', root), 'utf8'))
+w.eval(readFileSync(new URL('../dist/docx.js', root), 'utf8'))
+for (const f of ['site', 'core', 'extract', 'convert', 'exporters']) w.eval(readFileSync(new URL(`src/${f}.js`, root), 'utf8'))
 const GCS = w.GCS
 const _dl = []
-GCS.download = (blob, name) => _dl.push(blob.text().then(text => downloads.push({ name, text })))
+GCS.download = (blob, name) => _dl.push(blob.text().then(text => downloads.push({ name, text, blob })))
 const flush = () => Promise.all(_dl.splice(0))
 GCS.copyText = async () => true
 GCS.loadAllTurns = async () => {}
@@ -58,6 +62,21 @@ assert(out.startsWith('<!DOCTYPE html>') && out.includes('\\(a^2+b^2\\)') && out
 GCS.saveSettings({ include: { prompt: false, reply: true, images: false } })
 await GCS.runExport('markdown'); await flush()
 assert(!downloads.at(-1).text.includes('Explain git rebase') && !downloads.at(-1).text.includes('data:image'), 'include toggles')
+
+// Word export: a real .docx with the reply's code block
+GCS.saveSettings({ include: { prompt: true, reply: true, images: true } })
+await GCS.runExport('docx'); await flush()
+const docx = downloads.at(-1)
+assert(docx.name === 'Test chat.docx', 'docx file name')
+const zip = await w.JSZip.loadAsync(Buffer.from(await docx.blob.arrayBuffer()))
+const docXml = await zip.file('word/document.xml').async('string')
+assert(docXml.includes('git checkout feature') && docXml.includes('w:val="Code"'), 'docx code block')
+assert(docXml.includes('Explain git rebase') && docXml.indexOf('Explain git rebase') < docXml.indexOf('git checkout feature'), 'docx order')
+assert(!!zip.file('word/media/image1.png'), 'docx image')
+GCS.saveSettings({ include: { prompt: false, reply: true, images: false } })
+await GCS.runExport('docx'); await flush()
+const docXml2 = await (await w.JSZip.loadAsync(Buffer.from(await downloads.at(-1).blob.arrayBuffer()))).file('word/document.xml').async('string')
+assert(!docXml2.includes('Explain git rebase') && !docXml2.includes('<w:drawing>'), 'docx include toggles')
 
 // Write the PDF document for a visual check (see tests/preview.sh).
 GCS.saveSettings({ include: { prompt: true, reply: true, images: true }, tableOfContents: false })

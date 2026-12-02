@@ -1,8 +1,10 @@
-// Gemini-styled UI: Export button in the top bar, menu, message selector
-// panel, settings dialog, floating fallback button and toasts.
+// Export UI for Gemini, Claude and DeepSeek (Gemini-styled): Export button in
+// the top bar, menu, message selector panel, settings dialog, floating
+// fallback button and toasts. Site differences live in sites/*.js.
 (() => {
   const GCS = globalThis.GCS
   const { h, icon, ICONS } = GCS
+  const SITE = GCS.site || { id: 'gemini', name: 'Gemini' }
 
   const state = {
     turns: [],
@@ -43,6 +45,7 @@
     { id: 'select', label: 'Select messages…', icon: ICONS.checklist },
     null,
     { id: 'pdf', label: 'Download PDF', icon: ICONS.pdf },
+    { id: 'docx', label: 'Word (.docx)', icon: ICONS.word },
     { id: 'markdown', label: 'Markdown', icon: ICONS.markdown },
     { id: 'html', label: 'HTML', icon: ICONS.code },
     { id: 'json', label: 'JSON', icon: ICONS.json },
@@ -113,16 +116,16 @@
 
   function ensureButtons() {
     const onChat = GCS.isChatPage()
-    const slot = document.querySelector('top-bar-actions .right-section')
+    const slot = onChat ? GCS.topBarSlot() : null
     let top = document.getElementById('gcs-topbar-btn')
     let float = document.getElementById('gcs-float-btn')
-    if (onChat && slot && slot.offsetParent !== null) {
-      if (!top || !slot.contains(top)) {
+    if (slot) {
+      // One button only, in the slot the site script picked
+      document.querySelectorAll('#gcs-topbar-btn').forEach(b => b !== top && b.remove())
+      if (!top || top.parentElement !== slot.parent) {
         top?.remove()
         top = makeTopButton()
-        const actions = slot.querySelector('conversation-actions-icon')
-        if (actions?.parentElement) actions.parentElement.insertBefore(top, actions)
-        else slot.prepend(top)
+        slot.parent.insertBefore(top, slot.before && slot.before.parentNode === slot.parent ? slot.before : null)
       }
       float?.remove()
     }
@@ -159,17 +162,10 @@
       await GCS.loadAllTurns(n => setStatus(`Loading earlier messages… (${n})`))
       state.loading = false
     }
-    state.turns = GCS.extractTurns()
-    state.signature = signature()
+    state.turns = await GCS.extractTurnsAsync()
+    state.signature = GCS.signature()
     syncSelection()
     renderPanel()
-  }
-
-  function signature() {
-    const turns = document.querySelectorAll(GCS.SEL.turn)
-    const last = turns[turns.length - 1]
-    const pending = last?.querySelector('.response-footer') && !last.querySelector('.response-footer.complete')
-    return `${location.pathname}|${turns.length}|${pending ? 'p' : 'c'}`
   }
 
   function setStatus(text) {
@@ -228,7 +224,7 @@
   }
 
   const FORMATS = [
-    ['pdf', 'PDF'], ['markdown', 'Markdown'], ['html', 'HTML'], ['text', 'Text'], ['json', 'JSON'], ['png', 'PNG'],
+    ['pdf', 'PDF'], ['docx', 'Word'], ['markdown', 'Markdown'], ['html', 'HTML'], ['text', 'Text'], ['json', 'JSON'], ['png', 'PNG'],
   ]
 
   function renderPanel() {
@@ -293,10 +289,10 @@
     p.querySelector('.gcs-list').scrollTop = listScroll
   }
 
-  function runPanelExport(format) {
+  async function runPanelExport(format) {
     // Re-read the page so image elements are current; keep older turns that
-    // Gemini may have dropped from the page since the scan.
-    const fresh = GCS.extractTurns()
+    // the site may have dropped from the page since the scan.
+    const fresh = await GCS.extractTurnsAsync()
     const byId = new Map(fresh.map(t => [t.id, t]))
     const turns = state.turns.map(t => byId.get(t.id) || t)
     GCS.runExport(format, { selection: state.sel, turns })
@@ -401,17 +397,17 @@
     return [
       section('General',
         text('fileNameFormat', 'File name', 'Use {title}, {date}, {time}, {timestamp}, {chat_id}, {model}', '{title}'),
-        toggle('exportThinking', 'Export thinking process', 'Include Gemini’s “Show thinking” text when it is on the page'),
+        toggle('exportThinking', 'Export thinking process', `Include ${SITE.name}’s thinking text when it is on the page`),
         toggle('exportSources', 'Export sources', 'List the sources cited under each reply'),
         toggle('promptHeadings', 'Prompt headings', 'In Markdown, head each turn with the first words of your prompt'),
         toggle('exportMetadata', 'Export metadata', 'Add title, link, model and date as front matter (Markdown) or meta tags (HTML)'),
         select('imageMode', 'Images in Markdown & JSON', [['embed', 'Embed in the file (base64)'], ['files', 'Separate files (.zip)'], ['omit', 'Leave out']])),
-      section('PDF page',
+      section('PDF & Word page',
         select('pageFormat', 'Page size', [['A4', 'A4'], ['Letter', 'Letter'], ['Legal', 'Legal'], ['A3', 'A3'], ['A5', 'A5']]),
         select('pageMargin', 'Margins', [['none', 'None'], ['narrow', 'Narrow'], ['normal', 'Normal'], ['wide', 'Wide']]),
-        select('fontFamily', 'Font', [['system', 'System'], ['sans', 'Sans (Google Sans)'], ['serif', 'Serif'], ['mono', 'Monospace']]),
+        select('fontFamily', 'Font', [['system', 'System'], ['sans', SITE.id === 'gemini' ? 'Sans (Google Sans)' : 'Sans'], ['serif', 'Serif'], ['mono', 'Monospace']]),
         select('fontSize', 'Font size', [10, 11, 12, 13, 14, 15, 16, 18].map(n => [n, `${n} px`]), null, true),
-        toggle('darkMode', 'Dark mode', 'Dark background in PDF, PNG and HTML'),
+        toggle('darkMode', 'Dark mode', 'Dark background in PDF, PNG and HTML (Word stays light)'),
         toggle('includeImages', 'Include images', 'Uploaded photos and generated images'),
         toggle('pageBreakPerPrompt', 'Page break per prompt'),
         toggle('tableOfContents', 'Table of contents', 'A list of your prompts on the first page'),
@@ -424,7 +420,7 @@
       section('Messages',
         toggle('showRoleLabels', 'Role labels'),
         text('userLabel', 'Your label', null, 'You'),
-        text('assistantLabel', 'Gemini label', null, 'Gemini'),
+        text('assistantLabel', `${SITE.name} label`, null, SITE.name),
         toggle('removeIcons', 'Remove icons')),
       section('Behaviour',
         toggle('showFloatingButton', 'Fallback Export button', 'Show a small button at the top right when the top bar has no room'),
@@ -438,7 +434,7 @@
     if (msg?.type !== 'gcs-cmd') return
     const onChat = GCS.isChatPage()
     reply({ ok: true, onChat })
-    if (!onChat) { GCS.toast('Open a Gemini chat to export it'); return }
+    if (!onChat) { GCS.toast(`Open a ${SITE.name} chat to export it`); return }
     if (msg.cmd === 'open-selector') openPanel()
     else if (msg.cmd === 'settings') openSettings()
     else if (msg.cmd === 'quick-pdf') GCS.runExport('pdf')
@@ -455,7 +451,7 @@
       tick = null
       ensureButtons()
       if (state.panel && !state.loading && GCS.settings.autoScan) {
-        const sig = signature()
+        const sig = GCS.signature()
         if (sig !== state.signature) {
           clearTimeout(scanTimer)
           const chatChanged = state.chatKey !== chatKey()
@@ -473,9 +469,11 @@
 
   async function init() {
     await GCS.settingsReady
-    const theme = () => document.documentElement.classList.toggle('gcs-dark', document.body.classList.contains('dark-theme'))
+    const theme = () => document.documentElement.classList.toggle('gcs-dark', !!GCS.isDark())
     theme()
-    new MutationObserver(theme).observe(document.body, { attributes: true, attributeFilter: ['class'] })
+    const themeWatch = new MutationObserver(theme)
+    themeWatch.observe(document.body, { attributes: true, attributeFilter: ['class', 'style', 'data-theme', 'data-mode'] })
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme', 'data-mode'] })
     new MutationObserver(onChange).observe(document.body, { childList: true, subtree: true })
     let href = location.href
     setInterval(() => { if (href !== location.href) { href = location.href; onChange() } }, 800)

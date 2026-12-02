@@ -10,7 +10,7 @@
       <img src="icons/icon48.png" alt="" width="36" height="36" />
       <div>
         <h1>ChatBinder</h1>
-        <p id="subtitle">ChatGPT &amp; Gemini to PDF, Markdown &amp; more</p>
+        <p id="subtitle">AI chats to PDF, Word, Markdown &amp; more</p>
       </div>
       <span class="badge">FREE</span>
     </header>
@@ -28,30 +28,34 @@
       <p class="hint">Or use the Export button next to Share in ChatGPT</p>
     </main>
 
-    <!-- On gemini.google.com -->
-    <main id="on-gemini" hidden>
-      <button data-site="gemini" data-cmd="open-selector" class="primary">
+    <!-- On gemini.google.com, claude.ai and chat.deepseek.com -->
+    <main id="on-gcs" hidden>
+      <button data-site="gcs" data-cmd="open-selector" class="primary">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
         Select messages &amp; export
       </button>
-      <button data-site="gemini" data-cmd="quick-pdf">
+      <button data-site="gcs" data-cmd="quick-pdf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
         Save whole chat as PDF
       </button>
       <div class="row">
-        <button data-site="gemini" data-cmd="markdown" class="small">Markdown</button>
-        <button data-site="gemini" data-cmd="html" class="small">HTML</button>
-        <button data-site="gemini" data-cmd="png" class="small">PNG</button>
-        <button data-site="gemini" data-cmd="settings" class="small" title="Export settings" aria-label="Export settings">⚙</button>
+        <button data-site="gcs" data-cmd="docx" class="small">Word</button>
+        <button data-site="gcs" data-cmd="markdown" class="small">Markdown</button>
+        <button data-site="gcs" data-cmd="html" class="small">HTML</button>
+        <button data-site="gcs" data-cmd="settings" class="small" title="Export settings" aria-label="Export settings">⚙</button>
       </div>
-      <p class="hint">Or use the Export button in Gemini’s top bar</p>
+      <p class="hint" id="gcs-hint">Or use the Export button on the page</p>
     </main>
 
     <!-- Anywhere else -->
     <main id="off-chat" hidden>
-      <p>Open a chat on ChatGPT or Gemini to export it.</p>
+      <p>Open a chat on ChatGPT, Claude, Gemini or DeepSeek to export it.</p>
       <button id="open-chatgpt" class="primary">Open ChatGPT</button>
-      <button id="open-gemini">Open Gemini</button>
+      <div class="row">
+        <button id="open-claude" class="small">Claude</button>
+        <button id="open-gemini" class="small">Gemini</button>
+        <button id="open-deepseek" class="small">DeepSeek</button>
+      </div>
     </main>
   </div>
   <footer>Unlimited · Open source · <a href="https://github.com/Rakshan-kaveri/ChatBinder" target="_blank">GitHub</a></footer>

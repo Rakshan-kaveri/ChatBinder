@@ -145,6 +145,10 @@
   const MARGINS = { none: '0', narrow: '10mm', normal: '18mm', wide: '28mm' }
 
   const SPARKLE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset=".55" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#g)" d="M12 2c.4 3.2 1.7 5.7 3.6 7.4S20 12 22 12c-2 .3-4.6 1-6.4 2.6S12.4 18.8 12 22c-.4-3.2-1.7-5.7-3.6-7.4S4 12.3 2 12c2-.3 4.6-1 6.4-2.6S11.6 5.2 12 2z"/></svg>'
+  // Gemini keeps its sparkle; other sites get a plain letter badge (no brand logos).
+  const assistantIcon = label => (GCS.site?.id ?? 'gemini') === 'gemini'
+    ? SPARKLE
+    : `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#5b5b66"/><text x="12" y="16" text-anchor="middle" font-size="12" font-family="system-ui, sans-serif" font-weight="700" fill="#fff">${esc((label || 'A').trim().charAt(0).toUpperCase())}</text></svg>`
   const USER_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#5f6368"/><circle cx="12" cy="9.5" r="3.6" fill="#fff"/><path d="M5.5 18.2c1.4-2.3 3.8-3.6 6.5-3.6s5.1 1.3 6.5 3.6" fill="#fff"/></svg>'
 
   /**
@@ -167,7 +171,7 @@
       : ''
 
     const role = (who, label) => (s.showRoleLabels || !s.removeIcons)
-      ? `<div class="role">${s.removeIcons ? '' : (who === 'user' ? USER_ICON : SPARKLE)}${s.showRoleLabels ? `<span>${esc(label)}</span>` : ''}</div>`
+      ? `<div class="role">${s.removeIcons ? '' : (who === 'user' ? USER_ICON : assistantIcon(label))}${s.showRoleLabels ? `<span>${esc(label)}</span>` : ''}</div>`
       : ''
 
     const body = items.map((it) => {
@@ -189,7 +193,7 @@
         if (it.reply.sources?.length) {
           r += `<div class="sources"><div class="sources-title">Sources</div><ol>${it.reply.sources.map(src => `<li>${src.url ? `<a href="${esc(src.url)}">${esc(src.title)}</a>` : esc(src.title)}</li>`).join('')}</ol></div>`
         }
-        h += `<div class="msg model">${role('model', s.assistantLabel || 'Gemini')}${r}</div>`
+        h += `<div class="msg model">${role('model', s.assistantLabel || (GCS.site?.name ?? 'Gemini'))}${r}</div>`
       }
       return `${h}</section>`
     }).join('\n')

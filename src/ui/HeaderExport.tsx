@@ -4,6 +4,7 @@ import { exportToHtml } from '../exporter/html'
 import { exportToJson } from '../exporter/json'
 import { exportToMarkdown } from '../exporter/markdown'
 import { exportToPdf } from '../exporter/pdf'
+import { exportToDocx } from '../exporter/docx'
 import { exportToText } from '../exporter/text'
 import { getCurrentChatId } from '../api'
 import { defaultInclude, filterFromDefaults, isFullInclude, KEY_INCLUDE_PARTS, withSelection } from '../utils/selection'
@@ -18,6 +19,7 @@ const Icon = {
     select: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="3.5" /><path d="m7 10.2 2.1 2.1L13.2 8" /></svg>,
     pdf: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.75H6A2 2 0 0 0 4 4.75v10.5a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7.25z" /><path d="M11.5 2.75v4.5H16" /><path d="M7.25 11h5.5M7.25 14h3.5" /></svg>,
     md: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2.5" /><path d="M5.5 12.5v-5l2 2.5 2-2.5v5M13 7.5v5M11.5 11l1.5 1.5 1.5-1.5" /></svg>,
+    word: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.75H6A2 2 0 0 0 4 4.75v10.5a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7.25z" /><path d="M11.5 2.75v4.5H16" /><path d="m6.75 10.5 1 4 1.25-3 1.25 3 1-4" /></svg>,
     html: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-4 4 4 4M13 6l4 4-4 4" /></svg>,
     copy: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2.5" /><path d="M13 4.5A1.5 1.5 0 0 0 11.5 3h-6A2.5 2.5 0 0 0 3 5.5v6A1.5 1.5 0 0 0 4.5 13" /></svg>,
     json: <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5c-1.5 0-2 .75-2 2v2c0 1-.75 2-2 2.5 1.25.5 2 1.5 2 2.5v2c0 1.25.5 2 2 2M13 3.5c1.5 0 2 .75 2 2v2c0 1 .75 2 2 2.5-1.25.5-2 1.5-2 2.5v2c0 1.25-.5 2-2 2" /></svg>,
@@ -98,6 +100,7 @@ function ExportMenu({ anchor, onClose, onSettings }: MenuProps) {
         { icon: Icon.pdf, label: 'Download PDF', onClick: run(() => exportToPdf(format), 'Choose “Save as PDF” in the print dialog') },
         { icon: Icon.md, label: 'Markdown', hint: '.md', onClick: run(() => exportToMarkdown(format, metaList)) },
         { icon: Icon.html, label: 'HTML', hint: '.html', onClick: run(() => exportToHtml(format, metaList)) },
+        { icon: Icon.word, label: 'Word', hint: '.docx', onClick: run(() => exportToDocx(format), 'Word file downloaded') },
         { icon: Icon.json, label: 'JSON', hint: '.json', onClick: run(() => exportToJson(format)) },
         { icon: Icon.copy, label: 'Copy as text', onClick: run(() => exportToText(), 'Copied to clipboard') },
         'sep',

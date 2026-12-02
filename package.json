@@ -1,13 +1,13 @@
 {
   "name": "chatbinder",
   "type": "module",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "private": true,
   "packageManager": "pnpm@8.14.1",
   "title": "ChatBinder",
   "title:zh-CN": "ChatGPT Exporter",
   "title:zh-TW": "ChatGPT Exporter",
-  "description": "ChatBinder: save ChatGPT and Gemini chats as PDF, Markdown, HTML, Text or JSON. ChatGPT part based on pionxzh/chatgpt-exporter.",
+  "description": "ChatBinder: save ChatGPT, Claude, Gemini and DeepSeek chats as PDF, Word, Markdown, HTML, Text or JSON, and download code blocks as source files. ChatGPT part based on pionxzh/chatgpt-exporter.",
   "description:zh-CN": "一键导出 ChatGPT 对话，轻松备份与分享",
   "description:zh-TW": "一鍵導出 ChatGPT 對話，輕鬆備份與分享",
   "author": "pionxzh",
@@ -27,8 +27,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "prepare": "husky",
-    "build:extension": "CE_TARGET=content vite build -c vite.extension.config.ts && CE_TARGET=print vite build -c vite.extension.config.ts && node scripts/copy-extension-vendor.mjs",
-    "test:gemini": "node tests/gemini/run.mjs",
+    "build:extension": "CE_TARGET=content vite build -c vite.extension.config.ts && CE_TARGET=print vite build -c vite.extension.config.ts && CE_TARGET=docx vite build -c vite.extension.config.ts && CE_TARGET=codebuttons vite build -c vite.extension.config.ts && node scripts/copy-extension-vendor.mjs && node scripts/fix-extension-encoding.mjs",
+    "test:gemini": "node tests/gemini/run.mjs && node tests/sites/run.mjs",
     "zip": "cd extension && rm -f ../ChatBinder.zip && zip -qr -X ../ChatBinder.zip . -x '.*'"
   },
   "dependencies": {

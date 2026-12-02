@@ -6,6 +6,7 @@ import { exportToJson, exportToOoba, exportToTavern } from '../exporter/json'
 import { exportToMarkdown } from '../exporter/markdown'
 import { exportToText } from '../exporter/text'
 import { exportToPdf } from '../exporter/pdf'
+import { exportToDocx } from '../exporter/docx'
 import { useWindowResize } from '../hooks/useWindowResize'
 import { OPEN_SELECTOR_EVENT } from './SelectorPanel'
 import { Dialog } from './Dialog'
@@ -105,6 +106,7 @@ function MenuInner({ container }: { container: HTMLDivElement }) {
 
     const onClickText = useCallback(() => exportToText(), [])
     const onClickPdf = useCallback(() => exportToPdf(format), [format])
+    const onClickDocx = useCallback(() => exportToDocx(format), [format])
     const onClickSelect = useCallback(() => {
         setOpen(false)
         window.dispatchEvent(new Event(OPEN_SELECTOR_EVENT))
@@ -211,6 +213,12 @@ function MenuInner({ container }: { container: HTMLDivElement }) {
                     icon={FileCode}
                     className="ce-row-half"
                     onClick={onClickHtml}
+                />
+                <MenuItem
+                    text="Word (.docx)"
+                    icon={FileCode}
+                    className="ce-row-half"
+                    onClick={onClickDocx}
                 />
                 <MenuItem
                     text={t('JSON')}

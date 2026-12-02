@@ -1,8 +1,9 @@
-// ChatBinder background service worker, shared by both sites.
+// ChatBinder background service worker, shared by all sites.
 //
 // ChatGPT (messages "ce-*"): holds PDF jobs until print.html picks them up.
-// Gemini  (messages "gcs-*"): holds PDF/PNG jobs for gemini/print.html, and
-// downloads Gemini images from Google's image CDN so they can be embedded.
+// Gemini, Claude, DeepSeek (messages "gcs-*"): holds PDF/PNG jobs for
+// gemini/print.html, and downloads Gemini images from Google's image CDN so
+// they can be embedded.
 
 // ── ChatGPT ────────────────────────────────────────────────────────────────
 const gptJobs = new Map()
@@ -103,10 +104,14 @@ async function fetchImage(url) {
   return { error: errors.join('; ') || 'no redirect seen' }
 }
 
-function handleGemini(message, sender, sendResponse) {
-  const fromGemini = sender.tab && sender.url && new URL(sender.url).origin === 'https://gemini.google.com'
+const GCS_ORIGINS = new Set(['https://gemini.google.com', 'https://claude.ai', 'https://chat.deepseek.com'])
 
-  if (message?.type === 'gcs-print' && fromGemini) {
+function handleGemini(message, sender, sendResponse) {
+  const origin = sender.tab && sender.url ? new URL(sender.url).origin : ''
+  const fromGemini = origin === 'https://gemini.google.com'
+  const fromChatSite = GCS_ORIGINS.has(origin)
+
+  if (message?.type === 'gcs-print' && fromChatSite) {
     const id = crypto.randomUUID()
     geminiJobs.set(id, { html: message.html, title: message.title, mode: message.mode, autoClose: message.autoClose })
     setTimeout(() => geminiJobs.delete(id), 5 * 60 * 1000)
