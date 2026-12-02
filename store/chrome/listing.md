@@ -16,28 +16,22 @@ Upload `download/ChatBinder.zip` (version 2.2.0, manifest at the top level of th
 
 **Language:** English
 
-**Description**
+**Description** (2.2.0 was first rejected for "keyword spam" over a line listing every export format. Keep format names out of lists; name only PDF and Word.)
 
 ```
-ChatBinder saves your AI chats as PDF, Word and more, and turns code from replies into ready-to-run files. Free, no limits, no account.
+ChatBinder saves your AI chats as clean PDF or Word files, and turns code from a reply into a file you can run. It is free, has no limits and needs no account.
 
-WORKS ON
-ChatGPT • Claude • Gemini • DeepSeek
+It works on ChatGPT, Claude, Gemini and DeepSeek. Open a chat, click Export and choose how you want to save it.
 
-WHAT YOU CAN DO
-• Export a chat in one click: PDF, Word (.docx), Markdown, HTML, Text, JSON or PNG
-• Pick only the messages, prompts, replies or images you want
-• Download any code block as a file (HelloWorld.java, script.py, main.c) on ChatGPT and Claude
-• Keeps math, tables, highlighted code, images and non-English text
-• Set page size, margins, font, dark PDF, page numbers and more
+What it does
+• Saves the whole chat in one click, or only the messages you pick
+• Lets you leave out prompts, replies or images for any message
+• Adds a download button to code blocks on ChatGPT and Claude, so a Java program saves as HelloWorld.java
+• Keeps math, tables, code and images looking right
+• Lets you choose page size, font and other layout options
 
-HOW TO USE
-Open a chat → click Export → choose a format.
-
-PRIVATE
-• Runs entirely in your browser; nothing is sent to us
-• No sign-up, no ads, no tracking
-• Open source (MIT): github.com/Rakshan-kaveri/ChatBinder
+Privacy
+Everything happens in your browser. ChatBinder has no servers, no ads and no tracking. The source code is on GitHub: github.com/Rakshan-kaveri/ChatBinder
 
 Not affiliated with OpenAI, Anthropic, Google or DeepSeek.
 ```
