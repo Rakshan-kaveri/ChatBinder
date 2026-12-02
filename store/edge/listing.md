@@ -74,7 +74,7 @@ Content scripts run only on chatgpt.com, chat.openai.com, claude.ai, gemini.goog
 
 **Privacy policy URL**
 
-https://github.com/Rakshan-kaveri/ChatBinder/blob/main/PRIVACY.md
+https://rakzu.xyz/chatbinder/privacy/
 
 ## Notes for certification
 
