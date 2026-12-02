@@ -2,7 +2,9 @@
 
 One browser extension that saves your **ChatGPT** and **Google Gemini** chats as **PDF**, Markdown, HTML, Text, JSON or PNG.
 
-**[⬇️ Download ChatBinder.zip](https://github.com/Rakshan-kaveri/ChatBinder/raw/main/download/ChatBinder.zip)** · [How to install](#install-in-chrome-about-2-minutes)
+**[Get ChatBinder on the Chrome Web Store](https://chromewebstore.google.com/detail/picnppadgkhebdkohmmoljampbeckmec)**
+
+Or install it manually: [⬇️ Download ChatBinder.zip](https://github.com/Rakshan-kaveri/ChatBinder/raw/main/download/ChatBinder.zip) · [How to install](#install-manually-about-2-minutes)
 
 | Works on | Where the button is |
 |---|---|
@@ -21,9 +23,13 @@ One browser extension that saves your **ChatGPT** and **Google Gemini** chats as
 |---|---|---|
 | ![Export menu](docs/menu.png) | ![Selector panel](docs/selector.png) | ![Sample PDF](docs/sample-pdf.png) |
 
-## Install in Chrome (about 2 minutes)
+## Install from the Chrome Web Store
 
-ChatBinder isn't on the Chrome Web Store yet, so you add it yourself. It's free, and you don't need to build anything.
+The easiest way: open **[ChatBinder on the Chrome Web Store](https://chromewebstore.google.com/detail/picnppadgkhebdkohmmoljampbeckmec)** and click **Add to Chrome**. It updates automatically. This works in Chrome, Edge, Brave and other Chromium browsers.
+
+## Install manually (about 2 minutes)
+
+If you'd rather not use the store, you can add it yourself. It's free, and you don't need to build anything.
 
 ### ⬇️ [Download ChatBinder.zip](https://github.com/Rakshan-kaveri/ChatBinder/raw/main/download/ChatBinder.zip)
 
