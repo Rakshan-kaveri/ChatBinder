@@ -75,7 +75,7 @@ devDependencies:
     version: 1.53.1(eslint@9.39.5)(typescript@5.9.3)
   '@pionxzh/eslint-config':
     specifier: ^2.0.2
-    version: 2.0.2(@eslint-react/eslint-plugin@1.53.1)(@vue/compiler-sfc@3.5.43)(eslint-plugin-react-hooks@4.6.2)(eslint-plugin-react-refresh@0.4.26)(eslint@9.39.5)(typescript@5.9.3)(vitest@5.0.1)
+    version: 2.0.2(@eslint-react/eslint-plugin@1.53.1)(@vue/compiler-sfc@3.5.43)(eslint-plugin-react-hooks@5.2.0)(eslint-plugin-react-refresh@0.4.26)(eslint@9.39.5)(typescript@5.9.3)(vitest@5.0.1)
   '@preact/preset-vite':
     specifier: ^2.10.6
     version: 2.10.6(@babel/core@7.29.7)(preact@10.17.1)(vite@8.3.0)
@@ -95,8 +95,8 @@ devDependencies:
     specifier: ^9.39.5
     version: 9.39.5
   eslint-plugin-react-hooks:
-    specifier: ^4.6.2
-    version: 4.6.2(eslint@9.39.5)
+    specifier: ^5.2.0
+    version: 5.2.0(eslint@9.39.5)
   eslint-plugin-react-refresh:
     specifier: ^0.4.26
     version: 0.4.26(eslint@9.39.5)
@@ -135,7 +135,7 @@ packages:
     engines: {node: '>=0.10.0'}
     dev: true
 
-  /@antfu/eslint-config@2.27.3(@eslint-react/eslint-plugin@1.53.1)(@vue/compiler-sfc@3.5.43)(eslint-plugin-react-hooks@4.6.2)(eslint-plugin-react-refresh@0.4.26)(eslint@9.39.5)(typescript@5.9.3)(vitest@5.0.1):
+  /@antfu/eslint-config@2.27.3(@eslint-react/eslint-plugin@1.53.1)(@vue/compiler-sfc@3.5.43)(eslint-plugin-react-hooks@5.2.0)(eslint-plugin-react-refresh@0.4.26)(eslint@9.39.5)(typescript@5.9.3)(vitest@5.0.1):
     resolution: {integrity: sha512-Y2Vh/LvPAaYoyLwCiZHJ7p76LEIGg6debeUA4Qs+KOrlGuXLQWRmdZlC6SB33UDNzXqkFeaXAlEcYUqvYoiMKA==}
     hasBin: true
     peerDependencies:
@@ -202,7 +202,7 @@ packages:
       eslint-plugin-n: 17.24.0(eslint@9.39.5)(typescript@5.9.3)
       eslint-plugin-no-only-tests: 3.4.0
       eslint-plugin-perfectionist: 3.9.1(eslint@9.39.5)(typescript@5.9.3)(vue-eslint-parser@9.4.3)
-      eslint-plugin-react-hooks: 4.6.2(eslint@9.39.5)
+      eslint-plugin-react-hooks: 5.2.0(eslint@9.39.5)
       eslint-plugin-react-refresh: 0.4.26(eslint@9.39.5)
       eslint-plugin-regexp: 2.10.0(eslint@9.39.5)
       eslint-plugin-toml: 0.11.1(eslint@9.39.5)
@@ -1063,7 +1063,7 @@ packages:
   /@oxc-project/types@0.150.0:
     resolution: {integrity: sha512-rDS5/31E9HfPl/CIzGrn0DOlvBbXFseQ5URJ9sYMfstbKLD/c6Gm9vmRzRGDdAXyOIL4zmO37lc9RIwYqVruZw==}
 
-  /@pionxzh/eslint-config@2.0.2(@eslint-react/eslint-plugin@1.53.1)(@vue/compiler-sfc@3.5.43)(eslint-plugin-react-hooks@4.6.2)(eslint-plugin-react-refresh@0.4.26)(eslint@9.39.5)(typescript@5.9.3)(vitest@5.0.1):
+  /@pionxzh/eslint-config@2.0.2(@eslint-react/eslint-plugin@1.53.1)(@vue/compiler-sfc@3.5.43)(eslint-plugin-react-hooks@5.2.0)(eslint-plugin-react-refresh@0.4.26)(eslint@9.39.5)(typescript@5.9.3)(vitest@5.0.1):
     resolution: {integrity: sha512-k2R5dn3+Fd014PzvZ45tJF4u3LUk5YmWKaJuTB/dVcjXfODGIOlSmEDDJlbPNrMzGsi8nfWGUzReLGvK55XcIg==}
     peerDependencies:
       '@eslint-react/eslint-plugin': '*'
@@ -1105,10 +1105,10 @@ packages:
       svelte-eslint-parser:
         optional: true
     dependencies:
-      '@antfu/eslint-config': 2.27.3(@eslint-react/eslint-plugin@1.53.1)(@vue/compiler-sfc@3.5.43)(eslint-plugin-react-hooks@4.6.2)(eslint-plugin-react-refresh@0.4.26)(eslint@9.39.5)(typescript@5.9.3)(vitest@5.0.1)
+      '@antfu/eslint-config': 2.27.3(@eslint-react/eslint-plugin@1.53.1)(@vue/compiler-sfc@3.5.43)(eslint-plugin-react-hooks@5.2.0)(eslint-plugin-react-refresh@0.4.26)(eslint@9.39.5)(typescript@5.9.3)(vitest@5.0.1)
       '@eslint-react/eslint-plugin': 1.53.1(eslint@9.39.5)(typescript@5.9.3)
       eslint: 9.39.5
-      eslint-plugin-react-hooks: 4.6.2(eslint@9.39.5)
+      eslint-plugin-react-hooks: 5.2.0(eslint@9.39.5)
       eslint-plugin-react-refresh: 0.4.26(eslint@9.39.5)
     transitivePeerDependencies:
       - '@eslint/json'
@@ -3097,11 +3097,11 @@ packages:
       - supports-color
     dev: true
 
-  /eslint-plugin-react-hooks@4.6.2(eslint@9.39.5):
-    resolution: {integrity: sha512-QzliNJq4GinDBcD8gPB5v0wh6g8q3SUi6EFF0x8N/BL9PoVs0atuGc47ozMRyOWAKdwaZ5OnbOEa3WR+dSGKuQ==}
+  /eslint-plugin-react-hooks@5.2.0(eslint@9.39.5):
+    resolution: {integrity: sha512-+f15FfK64YQwZdJNELETdn5ibXEUQmW1DZL6KXhNnc2heoy/sg9VJJeT7n8TlMWouzWqSWavFkIhHyIbIAEapg==}
     engines: {node: '>=10'}
     peerDependencies:
-      eslint: ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0-0
+      eslint: ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0-0 || ^9.0.0
     dependencies:
       eslint: 9.39.5
     dev: true

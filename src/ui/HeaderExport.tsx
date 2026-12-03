@@ -7,7 +7,7 @@ import { exportToPdf } from '../exporter/pdf'
 import { exportToDocx } from '../exporter/docx'
 import { exportToText } from '../exporter/text'
 import { getCurrentChatId } from '../api'
-import { defaultInclude, filterFromDefaults, isFullInclude, KEY_INCLUDE_PARTS, withSelection } from '../utils/selection'
+import { KEY_INCLUDE_PARTS, defaultInclude, filterFromDefaults, isFullInclude, withSelection } from '../utils/selection'
 import type { IncludeParts } from '../utils/selection'
 import { ScriptStorage } from '../utils/storage'
 import { SettingProvider, useSettingContext } from './SettingContext'
@@ -95,7 +95,10 @@ function ExportMenu({ anchor, onClose, onSettings }: MenuProps) {
     const metaList = enableMeta ? exportMetaList : []
 
     const items: Array<{ icon: any, label: string, hint?: string, onClick: () => void } | 'sep'> = [
-        { icon: Icon.select, label: 'Select messages…', onClick: () => { onClose(); window.dispatchEvent(new Event(OPEN_SELECTOR_EVENT)) } },
+        { icon: Icon.select, label: 'Select messages…', onClick: () => {
+            onClose()
+            window.dispatchEvent(new Event(OPEN_SELECTOR_EVENT))
+        } },
         'sep',
         { icon: Icon.pdf, label: 'Download PDF', onClick: run(() => exportToPdf(format), 'Choose “Save as PDF” in the print dialog') },
         { icon: Icon.md, label: 'Markdown', hint: '.md', onClick: run(() => exportToMarkdown(format, metaList)) },
@@ -104,7 +107,10 @@ function ExportMenu({ anchor, onClose, onSettings }: MenuProps) {
         { icon: Icon.json, label: 'JSON', hint: '.json', onClick: run(() => exportToJson(format)) },
         { icon: Icon.copy, label: 'Copy as text', onClick: run(() => exportToText(), 'Copied to clipboard') },
         'sep',
-        { icon: Icon.settings, label: 'Export settings', onClick: () => { onClose(); onSettings() } },
+        { icon: Icon.settings, label: 'Export settings', onClick: () => {
+            onClose()
+            onSettings()
+        } },
     ]
 
     return createPortal(

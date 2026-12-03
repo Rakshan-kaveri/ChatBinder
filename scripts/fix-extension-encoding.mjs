@@ -4,13 +4,13 @@
 // characters raw even when the source escapes them, so this rewrites them as
 // \u escapes, which mean the same in strings, templates and regexes.
 // It then checks every extension script and fails the build if one is left.
+import { Buffer } from 'node:buffer'
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ext = join(root, 'extension')
-// eslint-disable-next-line no-control-regex
 const BAD = /[﷐-﷯￾￿]|[\uD83F\uD87F\uD8BF\uD8FF\uD93F\uD97F\uD9BF\uD9FF\uDA3F\uDA7F\uDABF\uDAFF\uDB3F\uDB7F\uDBBF\uDBFF][\uDFFE\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g
 const escape = s => Array.from(s, c => `\\u${c.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')}`).join('')
 

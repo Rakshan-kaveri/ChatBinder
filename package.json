@@ -63,7 +63,7 @@
     "@types/node": "^24.13.6",
     "@types/unist": "^2.0.10",
     "eslint": "^9.39.5",
-    "eslint-plugin-react-hooks": "^4.6.2",
+    "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.26",
     "happy-dom": "^20.14.5",
     "highlight.js": "11",

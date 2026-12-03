@@ -6,7 +6,7 @@ export default pionxzh(
         react: true,
         vue: false,
         yaml: false,
-        ignores: ['*.md', '.release-please-manifest.json', 'extension/**', 'tests/gemini/**', 'download/**', 'store/**'],
+        ignores: ['*.md', '.release-please-manifest.json', 'extension/**', 'tests/gemini/**', 'tests/sites/**', 'download/**', 'store/**'],
     },
     {
         rules: {

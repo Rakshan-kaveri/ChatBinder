@@ -9,7 +9,7 @@ import { exportToDocx } from '../exporter/docx'
 import { exportToText } from '../exporter/text'
 import i18n from '../i18n'
 import { checkIfConversationStarted, getChatIdFromUrl } from '../page'
-import { defaultInclude, filterFromMap, KEY_INCLUDE_PARTS, withSelection } from '../utils/selection'
+import { KEY_INCLUDE_PARTS, defaultInclude, filterFromMap, withSelection } from '../utils/selection'
 import type { IncludeParts, MessageFilter } from '../utils/selection'
 import { ScriptStorage } from '../utils/storage'
 import type { ConversationNodeMessage } from '../api'
@@ -254,20 +254,20 @@ function PanelInner() {
     // Load image thumbnails a few at a time; results are cached for the export.
     useEffect(() => {
         if (!open) return
-        let cancelled = false
+        const state = { cancelled: false }
         const pending = turns.flatMap(t => t.images.map(i => i.src)).filter(src => !thumbs[src])
         if (pending.length === 0) return
         let index = 0
         const worker = async () => {
-            while (!cancelled && index < pending.length) {
+            while (!state.cancelled && index < pending.length) {
                 const src = pending[index++]
                 const url = src.startsWith('data:') ? src : await resolveImageSrc(src).catch(() => null)
-                if (!cancelled && url) setThumbs(prev => ({ ...prev, [src]: url }))
+                if (!state.cancelled && url) setThumbs(prev => ({ ...prev, [src]: url }))
             }
         }
         Array.from({ length: Math.min(3, pending.length) }, worker)
         return () => {
-            cancelled = true
+            state.cancelled = true
         }
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [turns, open])
