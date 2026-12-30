@@ -1,7 +1,7 @@
 {
   "name": "chatbinder",
   "type": "module",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "private": true,
   "packageManager": "pnpm@8.14.1",
   "title": "ChatBinder",
@@ -27,7 +27,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "prepare": "husky",
-    "build:extension": "CE_TARGET=content vite build -c vite.extension.config.ts && CE_TARGET=print vite build -c vite.extension.config.ts && CE_TARGET=docx vite build -c vite.extension.config.ts && CE_TARGET=codebuttons vite build -c vite.extension.config.ts && node scripts/copy-extension-vendor.mjs && node scripts/fix-extension-encoding.mjs",
+    "build:extension": "node scripts/make-export-assets.mjs && CE_TARGET=content vite build -c vite.extension.config.ts && CE_TARGET=print vite build -c vite.extension.config.ts && CE_TARGET=docx vite build -c vite.extension.config.ts && CE_TARGET=codebuttons vite build -c vite.extension.config.ts && node scripts/copy-extension-vendor.mjs && node scripts/fix-extension-encoding.mjs",
     "test:gemini": "node tests/gemini/run.mjs && node tests/sites/run.mjs",
     "zip": "cd extension && rm -f ../ChatBinder.zip && zip -qr -X ../ChatBinder.zip . -x '.*'"
   },

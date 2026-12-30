@@ -15,6 +15,7 @@ w.chrome = { storage: { sync: { get: async () => ({}), set: async () => {} } }, 
 const downloads = []
 w.eval(readFileSync(new URL('vendor/jszip.min.js', root), 'utf8'))
 w.eval(readFileSync(new URL('../dist/docx.js', root), 'utf8'))
+for (const f of ['katex/katex.min', 'highlight.min', 'export-css']) w.eval(readFileSync(new URL(`vendor/${f}.js`, root), 'utf8'))
 for (const f of ['site', 'core', 'extract', 'convert', 'exporters']) w.eval(readFileSync(new URL(`src/${f}.js`, root), 'utf8'))
 const GCS = w.GCS
 const _dl = []
@@ -58,7 +59,9 @@ const json = JSON.parse(downloads.at(-1).text)
 assert(json.messages.length === 2 && json.messages[1].markdown.includes('rebase'), 'json')
 await GCS.runExport('html'); await flush()
 const out = downloads.at(-1).text
-assert(out.startsWith('<!DOCTYPE html>') && out.includes('\\(a^2+b^2\\)') && out.includes('<details class="thoughts">'), 'html doc')
+assert(out.startsWith('<!DOCTYPE html>') && out.includes('<details class="thoughts">'), 'html doc')
+assert(out.includes('class="katex') && out.includes('hljs'), 'html math and code rendered at export')
+assert(!/<script|<link[^>]+stylesheet|url\(https?:/i.test(out), 'html has no scripts or remote files')
 GCS.saveSettings({ include: { prompt: false, reply: true, images: false } })
 await GCS.runExport('markdown'); await flush()
 assert(!downloads.at(-1).text.includes('Explain git rebase') && !downloads.at(-1).text.includes('data:image'), 'include toggles')

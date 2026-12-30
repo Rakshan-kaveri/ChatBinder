@@ -73,7 +73,7 @@ Host permissions (gemini.google.com, *.googleusercontent.com) and content script
 Content scripts run only on chatgpt.com, chat.openai.com, claude.ai, gemini.google.com and chat.deepseek.com to add the Export button and read the open chat when you export. *.googleusercontent.com is used only to download images in your Gemini chat. Everything is processed locally.
 ```
 
-**Are you using remote code?** No, I am not using remote code. All code is bundled in the package. (The HTML export file that a user downloads links to KaTeX and highlight.js on cdnjs for viewing; the extension itself never loads or runs them.)
+**Are you using remote code?** No, I am not using remote code. All code is bundled in the package, and exported HTML files contain no external scripts.
 
 **Data usage: what user data do you collect?** Tick these two, because the extension handles them on the user's device even though nothing is sent to us. The Chrome Web Store asks for disclosure of locally handled data too:
 

@@ -200,14 +200,14 @@
 
     const head = s.showTitle ? `<header class="doc-head"><h1>${esc(meta.title)}</h1>${metaBits.length ? `<div class="meta">${metaBits.join(' · ')}</div>` : ''}</header>` : ''
 
-    const extraHead = kind === 'html'
-      ? `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/${dark ? 'github-dark' : 'github'}.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
-<script>addEventListener('DOMContentLoaded',()=>{try{renderMathInElement(document.body,{delimiters:[{left:'\\\\[',right:'\\\\]',display:true},{left:'\\\\(',right:'\\\\)',display:false}],throwOnError:false})}catch(e){}try{document.querySelectorAll('pre code').forEach(el=>hljs.highlightElement(el))}catch(e){}})</script>`
-      : ''
+    // Math and code colours are rendered here, so the saved file has no scripts.
+    let content = body
+    let extraHead = ''
+    if (kind === 'html') {
+      content = staticRender(body)
+      const css = globalThis.CB_EXPORT_CSS || {}
+      extraHead = `<style>${(dark ? css.dark : css.light) || ''}${content.includes('class="katex') ? css.katex || '' : ''}</style>`
+    }
 
     const metaTags = kind === 'html' && s.exportMetadata
       ? `<meta name="source" content="${esc(meta.url)}"><meta name="model" content="${esc(meta.model)}"><meta name="exported" content="${esc(meta.exportedAt.toISOString())}">`
@@ -227,10 +227,31 @@ ${extraHead}
 <main class="doc">
 ${head}
 ${toc}
-${body}
+${content}
 </main>
 </body>
 </html>`
+  }
+
+  const unescapeHtml = t => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&#x27;/g, "'").replace(/&amp;/g, '&')
+
+  function staticRender(html) {
+    const { katex, hljs } = globalThis
+    let out = html
+    if (katex) {
+      out = out.replace(/<(span|div)\b[^>]*\bclass="ce-math(-block)?"[^>]*>([^<]*)<\/\1>/g, (m, tag, block, text) => {
+        const tex = unescapeHtml(text).replace(/^\\[([]|\\[)\]]$/g, '')
+        return `<${tag} class="ce-math${block || ''}">${katex.renderToString(tex, { displayMode: !!block, throwOnError: false })}</${tag}>`
+      })
+    }
+    if (hljs) {
+      out = out.replace(/(<pre[^>]*><code\b[^>]*>)([^<]*)(<\/code>)/g, (m, open, text, close) => {
+        const lang = /(?:data-lang="|language-)([\w+#-]+)/.exec(open)?.[1]?.toLowerCase()
+        if (!lang || !hljs.getLanguage(lang)) return m
+        return open + hljs.highlight(unescapeHtml(text), { language: lang, ignoreIllegals: true }).value + close
+      })
+    }
+    return out
   }
 
   function firstLine(t) {

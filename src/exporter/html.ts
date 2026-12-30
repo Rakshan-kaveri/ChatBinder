@@ -8,7 +8,9 @@ import { checkIfTemporaryChatIsExportable } from '../temporaryChat'
 import { transformContentReferences } from '../utils/citations'
 import { buildZipFileName, downloadFile, getFileNameWithFormat } from '../utils/download'
 import { saveZip } from '../utils/exportTarget'
-import { protectMath, toBracketDelimiters } from '../utils/latex'
+import { HLJS_CSS, KATEX_CSS } from '../generated/exportCss'
+import { protectMath } from '../utils/latex'
+import { highlightCodeBlocks, renderFormula } from '../utils/staticRender'
 import { toHtml } from '../utils/markdown'
 import { ScriptStorage } from '../utils/storage'
 import { standardizeLineBreaks } from '../utils/text'
@@ -112,7 +114,7 @@ function conversationToHtml(conversation: ConversationResult, avatar: string, me
             postSteps.push((input) => {
                 // Keep formulas out of the markdown round trip, which would eat their backslashes
                 const { text, restore } = protectMath(input)
-                return restore(toHtml(text), formula => escapeHtml(toBracketDelimiters(formula)))
+                return restore(toHtml(text), renderFormula)
             })
         }
         else {
@@ -173,7 +175,9 @@ function conversationToHtml(conversation: ConversationResult, avatar: string, me
         theme: escapeHtml(theme),
         avatar,
         details: metaDetailsHtml(_metaList),
-        content: conversationHtml,
+        content: highlightCodeBlocks(conversationHtml),
+        // Math fonts are large, so they go in only when the chat has math.
+        libraryCss: HLJS_CSS + (conversationHtml.includes('class="katex') ? KATEX_CSS : ''),
     })
 }
 

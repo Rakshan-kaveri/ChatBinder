@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ChatBinder - Save AI Chats as PDF, Word & Markdown",
   "short_name": "ChatBinder",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Save ChatGPT, Claude, Gemini & DeepSeek chats as PDF, Word, Markdown or HTML, and download code blocks as files. Free.",
   "homepage_url": "https://github.com/Rakshan-kaveri/ChatBinder",
   "minimum_chrome_version": "111",
@@ -79,6 +79,9 @@
         "gemini/src/site.js",
         "gemini/src/core.js",
         "gemini/src/extract.js",
+        "gemini/vendor/katex/katex.min.js",
+        "gemini/vendor/highlight.min.js",
+        "gemini/vendor/export-css.js",
         "gemini/src/convert.js",
         "gemini/src/exporters.js",
         "gemini/src/ui.js"
@@ -100,6 +103,9 @@
         "gemini/src/extract.js",
         "gemini/src/sites/common.js",
         "gemini/src/sites/claude.js",
+        "gemini/vendor/katex/katex.min.js",
+        "gemini/vendor/highlight.min.js",
+        "gemini/vendor/export-css.js",
         "gemini/src/convert.js",
         "gemini/src/exporters.js",
         "gemini/src/ui.js"
@@ -121,6 +127,9 @@
         "gemini/src/extract.js",
         "gemini/src/sites/common.js",
         "gemini/src/sites/deepseek.js",
+        "gemini/vendor/katex/katex.min.js",
+        "gemini/vendor/highlight.min.js",
+        "gemini/vendor/export-css.js",
         "gemini/src/convert.js",
         "gemini/src/exporters.js",
         "gemini/src/ui.js"
